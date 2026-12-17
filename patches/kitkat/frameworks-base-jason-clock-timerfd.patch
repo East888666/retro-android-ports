@@ -1,0 +1,316 @@
+Jason clock compatibility; independent of the maple time patch. Host-tested; target rebuild required.
+
+diff --git a/core/java/com/android/internal/os/ZygoteInit.java b/core/java/com/android/internal/os/ZygoteInit.java
+--- a/core/java/com/android/internal/os/ZygoteInit.java
++++ b/core/java/com/android/internal/os/ZygoteInit.java
+@@ -504,7 +504,9 @@
+             OsConstants.CAP_SYS_NICE,
+             OsConstants.CAP_SYS_RESOURCE,
+             OsConstants.CAP_SYS_TIME,
+-            OsConstants.CAP_SYS_TTY_CONFIG
++            OsConstants.CAP_SYS_TTY_CONFIG,
++            OsConstants.CAP_WAKE_ALARM,
++            36 /* CAP_BLOCK_SUSPEND: not exposed by KitKat OsConstants */
+         );
+         /* Hardcoded command line to start the system server */
+         String args[] = {
+@@ -551,7 +553,10 @@
+     private static long posixCapabilitiesAsBits(int... capabilities) {
+         long result = 0;
+         for (int capability : capabilities) {
+-            if ((capability < 0) || (capability > OsConstants.CAP_LAST_CAP)) {
++            // This KitKat header stops at WAKE_ALARM=35; Jason's kernel
++            // also supports BLOCK_SUSPEND=36. Allow only that extra bit.
++            if ((capability < 0) ||
++                    (capability > OsConstants.CAP_LAST_CAP && capability != 36)) {
+                 throw new IllegalArgumentException(String.valueOf(capability));
+             }
+             result |= (1L << capability);
+diff --git a/core/jni/android_os_SystemClock.cpp b/core/jni/android_os_SystemClock.cpp
+--- a/core/jni/android_os_SystemClock.cpp
++++ b/core/jni/android_os_SystemClock.cpp
+@@ -38,6 +38,8 @@
+ 
+ #include <sys/time.h>
+ #include <time.h>
++#include <pthread.h>
++#include <stdio.h>
+ 
+ #include <utils/SystemClock.h>
+ 
+@@ -46,7 +48,47 @@
+ /*
+  * Set the current time.  This only works when running as root.
+  */
+-static int setCurrentTimeMillis(int64_t millis)
++// Save a signed offset instead of writing the shared hardware RTC. A failed
++// save must preserve the old offset and must not undo a successful clock set.
++static void saveRtcOffset(time_t seconds)
++{
++    long long rtc = -1;
++    FILE *f = fopen("/sys/class/rtc/rtc0/since_epoch", "r");
++    if (f) {
++        if (fscanf(f, "%lld", &rtc) != 1) rtc = -1;
++        fclose(f);
++    }
++    if (rtc < 0 || rtc > INT_MAX) {
++        ALOGW("RTC offset not saved: invalid/unreadable rtc0 counter");
++        return;
++    }
++    const char *temporary = "/data/system/time/rtc_offset.tmp";
++    const char *destination = "/data/system/time/rtc_offset";
++    char data[48];
++    int length = snprintf(data, sizeof(data), "%lld\n", (long long)seconds - rtc);
++    int fd = open(temporary, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC | O_NOFOLLOW, 0600);
++    if (fd < 0) {
++        ALOGW("RTC offset open: %s", strerror(errno));
++        return;
++    }
++    int done = 0;
++    while (done < length) {
++        ssize_t n = write(fd, data + done, length - done);
++        if (n < 0 && errno == EINTR) continue;
++        if (n <= 0) break;
++        done += n;
++    }
++    bool saved = done == length && fsync(fd) == 0;
++    if (close(fd) < 0) saved = false;
++    if (!saved || rename(temporary, destination) < 0) {
++        ALOGW("RTC offset save failed; previous offset retained");
++        unlink(temporary);
++    }
++}
++
++static pthread_mutex_t sClockLock = PTHREAD_MUTEX_INITIALIZER;
++
++static int setCurrentTimeMillisLocked(int64_t millis)
+ {
+     struct timeval tv;
+     struct timespec ts;
+@@ -65,8 +107,15 @@
+ 
+     fd = open("/dev/alarm", O_RDWR);
+     if(fd < 0) {
+-        ALOGW("Unable to open alarm driver: %s\n", strerror(errno));
+-        return -1;
++        // Only a missing legacy interface selects the modern-kernel path.
++        // Do not bypass a real alarm driver's permission or I/O failure.
++        if (errno != ENOENT && errno != ENODEV) return -1;
++        if (settimeofday(&tv, NULL) < 0) {
++            ALOGW("Unable to set time of day: %s", strerror(errno));
++            return -1;
++        }
++        saveRtcOffset(tv.tv_sec);
++        return 0;
+     }
+     ts.tv_sec = tv.tv_sec;
+     ts.tv_nsec = tv.tv_usec * 1000;
+@@ -77,6 +126,14 @@
+     }
+     close(fd);
+     return ret;
++}
++
++static int setCurrentTimeMillis(int64_t millis)
++{
++    pthread_mutex_lock(&sClockLock);
++    int result = setCurrentTimeMillisLocked(millis);
++    pthread_mutex_unlock(&sClockLock);
++    return result;
+ }
+ 
+ /*
+diff --git a/services/jni/com_android_server_AlarmManagerService.cpp b/services/jni/com_android_server_AlarmManagerService.cpp
+--- a/services/jni/com_android_server_AlarmManagerService.cpp
++++ b/services/jni/com_android_server_AlarmManagerService.cpp
+@@ -33,7 +33,10 @@
+ #include <errno.h>
+ #include <unistd.h>
+ #include <linux/ioctl.h>
+-#include <linux/android_alarm.h>
++#include <sys/epoll.h>
++#include <sys/timerfd.h>
++#include <time.h>
++#include <stdint.h>
+ 
+ namespace android {
+ 
+@@ -55,44 +58,159 @@
+     return 0;
+ }
+ 
++// Jason: the 4.4 kernel no longer has the /dev/alarm driver. Alarms use one timerfd per
++// type (*_ALARM clocks for the "wakeup" types, which wake the phone from suspend), gathered
++// in an epoll, like Lollipop's AlarmManagerService. The Java interface is unchanged:
++// init() returns the epoll descriptor, waitForAlarm() the mask of expired types, with bit 16
++// set when the wall time was changed (timerfd armed with TFD_TIMER_CANCEL_ON_SET).
++#ifndef CLOCK_BOOTTIME
++#define CLOCK_BOOTTIME 7
++#endif
++#ifndef CLOCK_REALTIME_ALARM
++#define CLOCK_REALTIME_ALARM 8
++#endif
++#ifndef CLOCK_BOOTTIME_ALARM
++#define CLOCK_BOOTTIME_ALARM 9
++#endif
++#ifndef TFD_TIMER_CANCEL_ON_SET
++#define TFD_TIMER_CANCEL_ON_SET (1 << 1)
++#endif
++
++// RTC_WAKEUP, RTC, ELAPSED_REALTIME_WAKEUP, ELAPSED_REALTIME
++static const clockid_t kAlarmClocks[] = {
++    CLOCK_REALTIME_ALARM, CLOCK_REALTIME, CLOCK_BOOTTIME_ALARM, CLOCK_BOOTTIME,
++};
++static const int kNumAlarms = sizeof(kAlarmClocks) / sizeof(kAlarmClocks[0]);
++static const int kTimeChangeBit = 16;
++static int sTimerFds[kNumAlarms + 1] = { -1, -1, -1, -1, -1 };  // last one: time change
++
++static void closeTimerFds()
++{
++    for (int i = 0; i <= kNumAlarms; ++i) {
++        if (sTimerFds[i] >= 0) close(sTimerFds[i]);
++        sTimerFds[i] = -1;
++    }
++}
++
++static int armTimeChangeTimer()
++{
++    // Far deadline on CLOCK_REALTIME: only the cancellation (ECANCELED) matters
++    struct itimerspec spec;
++    memset(&spec, 0, sizeof(spec));
++    spec.it_value.tv_sec = 0x7fffffff;
++    return timerfd_settime(sTimerFds[kNumAlarms], TFD_TIMER_ABSTIME | TFD_TIMER_CANCEL_ON_SET,
++                           &spec, NULL);
++}
++
+ static jint android_server_AlarmManagerService_init(JNIEnv* env, jobject obj)
+ {
+-    return open("/dev/alarm", O_RDWR);
++    int epollfd = epoll_create(kNumAlarms + 1);
++    if (epollfd < 0) {
++        ALOGE("epoll_create: %s", strerror(errno));
++        return -1;
++    }
++    // KitKat libc has epoll_create, but no epoll_create1 symbol.
++    if (fcntl(epollfd, F_SETFD, FD_CLOEXEC) < 0) {
++        close(epollfd);
++        return -1;
++    }
++    for (int i = 0; i <= kNumAlarms; i++) {
++        clockid_t clock = i < kNumAlarms ? kAlarmClocks[i] : CLOCK_REALTIME;
++        int fd = timerfd_create(clock, TFD_CLOEXEC | TFD_NONBLOCK);
++        if (fd < 0 && i < kNumAlarms &&
++            (errno == EPERM || errno == EINVAL || errno == ENOTSUP) &&
++            (clock == CLOCK_REALTIME_ALARM || clock == CLOCK_BOOTTIME_ALARM)) {
++            // without CAP_WAKE_ALARM: non-wakeup alarms rather than no alarms at all
++            ALOGE("timerfd_create(%d): %s, falling back to non-wakeup", clock, strerror(errno));
++            fd = timerfd_create(clock == CLOCK_REALTIME_ALARM ? CLOCK_REALTIME : CLOCK_BOOTTIME, TFD_CLOEXEC | TFD_NONBLOCK);
++        }
++        if (fd < 0) {
++            ALOGE("timerfd_create(%d): %s", clock, strerror(errno));
++            closeTimerFds();
++            close(epollfd);
++            return -1;
++        }
++        sTimerFds[i] = fd;
++        struct epoll_event event;
++        memset(&event, 0, sizeof(event));
++        event.events = EPOLLIN | EPOLLWAKEUP;
++        event.data.u32 = i;
++        if (epoll_ctl(epollfd, EPOLL_CTL_ADD, fd, &event) < 0) {
++            // EPOLLWAKEUP needs CAP_BLOCK_SUSPEND: retry without it
++            event.events = EPOLLIN;
++            if (epoll_ctl(epollfd, EPOLL_CTL_ADD, fd, &event) < 0) {
++                ALOGE("epoll_ctl: %s", strerror(errno));
++                closeTimerFds();
++                close(epollfd);
++                return -1;
++            }
++        }
++    }
++    if (armTimeChangeTimer() < 0) {
++        ALOGE("time change timerfd: %s", strerror(errno));
++        closeTimerFds();
++        close(epollfd);
++        return -1;
++    }
++    return epollfd;
+ }
+ 
+ static void android_server_AlarmManagerService_close(JNIEnv* env, jobject obj, jint fd)
+ {
+-	close(fd);
++    closeTimerFds();
++    if (fd >= 0) close(fd);
+ }
+ 
+ static void android_server_AlarmManagerService_set(JNIEnv* env, jobject obj, jint fd, jint type, jlong seconds, jlong nanoseconds)
+ {
+-    struct timespec ts;
+-    ts.tv_sec = seconds;
+-    ts.tv_nsec = nanoseconds;
+-
+-	int result = ioctl(fd, ANDROID_ALARM_SET(type), &ts);
+-	if (result < 0)
+-	{
++    if (type < 0 || type >= kNumAlarms)
++        return;
++    struct itimerspec spec;
++    memset(&spec, 0, sizeof(spec));
++    spec.it_value.tv_sec = seconds;
++    spec.it_value.tv_nsec = nanoseconds;
++    // a zero deadline would disarm the timerfd: bring it to 1 ns
++    if (spec.it_value.tv_sec == 0 && spec.it_value.tv_nsec == 0)
++        spec.it_value.tv_nsec = 1;
++    if (timerfd_settime(sTimerFds[type], TFD_TIMER_ABSTIME, &spec, NULL) < 0)
+         ALOGE("Unable to set alarm to %lld.%09lld: %s\n", seconds, nanoseconds, strerror(errno));
+-    }
+ }
+ 
+ static jint android_server_AlarmManagerService_waitForAlarm(JNIEnv* env, jobject obj, jint fd)
+ {
+-	int result = 0;
+-
+-	do
+-	{
+-		result = ioctl(fd, ANDROID_ALARM_WAIT);
+-	} while (result < 0 && errno == EINTR);
+-
+-	if (result < 0)
+-	{
++    struct epoll_event events[kNumAlarms + 1];
++    int n;
++    do {
++        n = epoll_wait(fd, events, kNumAlarms + 1, -1);
++    } while (n < 0 && errno == EINTR);
++    if (n < 0) {
+         ALOGE("Unable to wait on alarm: %s\n", strerror(errno));
+         return 0;
+     }
+ 
++    int result = 0;
++    for (int i = 0; i < n; i++) {
++        int alarm = events[i].data.u32;
++        if (alarm < 0 || alarm > kNumAlarms) continue;
++        uint64_t expirations;
++        ssize_t r;
++        do {
++            r = read(sTimerFds[alarm], &expirations, sizeof(expirations));
++        } while (r < 0 && errno == EINTR);
++        if (alarm == kNumAlarms) {
++            if (r < 0 && errno == ECANCELED) {
++                result |= 1 << kTimeChangeBit;
++                armTimeChangeTimer();
++            }
++            continue;
++        }
++        if (r < 0 && errno == ECANCELED) {
++            result |= 1 << kTimeChangeBit;
++            continue;
++        }
++        if (r == sizeof(expirations))
++            result |= 1 << alarm;
++    }
+     return result;
+ }
+ 

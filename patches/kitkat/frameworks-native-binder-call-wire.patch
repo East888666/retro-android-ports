@@ -1,0 +1,30 @@
+diff --git a/cmds/servicemanager/binder.c b/cmds/servicemanager/binder.c
+--- a/cmds/servicemanager/binder.c
++++ b/cmds/servicemanager/binder.c
+@@ -4,6 +4,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <errno.h>
++#include <string.h>
+ #include <unistd.h>
+ #include <fcntl.h>
+ #include <sys/mman.h>
+@@ -316,7 +317,7 @@ int binder_call(struct binder_state *bs,
+     struct {
+         uint32_t cmd;
+         struct binder_txn txn;
+-    } writebuf;
++    } __attribute__((packed)) writebuf;
+     unsigned readbuf[32];
+ 
+     if (msg->flags & BIO_F_OVERFLOW) {
+@@ -324,6 +325,9 @@ int binder_call(struct binder_state *bs,
+         goto fail;
+     }
+ 
++    /* Binder commands have no alignment padding before their payload.
++     * Protocol 8 makes txn 8-byte aligned even in ARM32 userspace. */
++    memset(&writebuf, 0, sizeof(writebuf));
+     writebuf.cmd = BC_TRANSACTION;
+     writebuf.txn.target = (uintptr_t) target;
+     writebuf.txn.code = code;

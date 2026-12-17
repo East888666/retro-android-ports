@@ -1,0 +1,76 @@
+diff --git a/src/java/com/android/internal/telephony/Call.java b/src/java/com/android/internal/telephony/Call.java
+--- a/src/java/com/android/internal/telephony/Call.java
++++ b/src/java/com/android/internal/telephony/Call.java
+@@ -51,6 +51,7 @@
+     public State mState = State.IDLE;
+ 
+     public ArrayList<Connection> mConnections = new ArrayList<Connection>();
++    private String[] mConfUriList;
+ 
+     // Flag to indicate if the current calling/caller information
+     // is accurate. If false the information is known to be accurate.
+@@ -71,6 +72,16 @@
+     public abstract boolean isMultiparty();
+     public abstract void hangup() throws CallStateException;
+ 
++    /** Conference participant URIs supplied by IMS call control. */
++    public String[] getConfUriList() {
++        return mConfUriList;
++    }
++
++    /** @hide Stores conference participant URIs supplied by IMS call control. */
++    public void setConfUriList(String[] confUriList) {
++        mConfUriList = confUriList;
++    }
++
+ 
+     /**
+      * hasConnection
+diff --git a/src/java/com/android/internal/telephony/Connection.java b/src/java/com/android/internal/telephony/Connection.java
+--- a/src/java/com/android/internal/telephony/Connection.java
++++ b/src/java/com/android/internal/telephony/Connection.java
+@@ -67,10 +67,30 @@
+         CDMA_PREEMPTED,
+         CDMA_NOT_EMERGENCY,              /* not an emergency call */
+         CDMA_ACCESS_BLOCKED,            /* Access Blocked by CDMA network */
+-        ERROR_UNSPECIFIED
++        ERROR_UNSPECIFIED,
++        ANSWERED_ELSEWHERE,
++        SRVCC_CALL_DROP
+     }
+ 
+     Object mUserData;
++
++    /** IMS call tracker timestamp retained for donor ABI compatibility. */
++    public long mConnectTimeReal;
++
++    /** Returns the modem call index when a subclass provides one. */
++    public int getIndex() throws CallStateException {
++        throw new CallStateException("Connection index not assigned");
++    }
++
++    /** Matches the donor base implementation; concrete connections own time. */
++    public void setConnectTime(long timeInMillis) {
++        Rlog.e(LOG_TAG, "setConnectTime() not implemented");
++    }
++
++    /** Matches the donor base implementation; concrete connections own time. */
++    public void setCreateTime(long timeInMillis) {
++        Rlog.e(LOG_TAG, "setCreateTime() not implemented");
++    }
+ 
+     /* Instance Methods */
+
+diff --git a/src/java/com/android/internal/telephony/DefaultPhoneNotifier.java b/src/java/com/android/internal/telephony/DefaultPhoneNotifier.java
+--- a/src/java/com/android/internal/telephony/DefaultPhoneNotifier.java
++++ b/src/java/com/android/internal/telephony/DefaultPhoneNotifier.java
+@@ -37,8 +37,7 @@ public class DefaultPhoneNotifier implements PhoneNotifier {
+     private ITelephonyRegistry mRegistry;
+ 
+-    /*package*/
+-    DefaultPhoneNotifier() {
++    public DefaultPhoneNotifier() {
+         mRegistry = ITelephonyRegistry.Stub.asInterface(ServiceManager.getService(
+                     "telephony.registry"));
+     }
+ 

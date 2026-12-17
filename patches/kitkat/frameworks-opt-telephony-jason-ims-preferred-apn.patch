@@ -1,0 +1,31 @@
+--- a/src/java/com/android/internal/telephony/dataconnection/DcTracker.java
++++ b/src/java/com/android/internal/telephony/dataconnection/DcTracker.java
+@@ -2002,6 +2002,28 @@
+                 mPreferredApn = null;
+                 setPreferredApn(-1);
+             }
++            if (mPreferredApn != null &&
++                    SystemProperties.getBoolean("ro.jason.ims.donor", false) &&
++                    !mPreferredApn.canHandleType(PhoneConstants.APN_TYPE_DEFAULT)) {
++                ApnSetting defaultApn = null;
++                for (ApnSetting apn : mAllApnSettings) {
++                    if (apn.canHandleType(PhoneConstants.APN_TYPE_DEFAULT)) {
++                        defaultApn = apn;
++                        break;
++                    }
++                }
++                if (defaultApn != null) {
++                    log("createAllApnList: Jason donor replacing non-default preferred APN " +
++                            mPreferredApn.id + " with default-capable APN " + defaultApn.id);
++                    mPreferredApn = defaultApn;
++                    setPreferredApn(defaultApn.id);
++                } else {
++                    log("createAllApnList: Jason donor preferred APN cannot handle default; " +
++                            "no default-capable APN found");
++                    mPreferredApn = null;
++                    setPreferredApn(-1);
++                }
++            }
+             if (DBG) log("createAllApnList: mPreferredApn=" + mPreferredApn);
+         }
+         if (DBG) log("createAllApnList: X mAllApnSettings=" + mAllApnSettings);

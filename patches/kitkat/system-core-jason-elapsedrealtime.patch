@@ -1,0 +1,28 @@
+Jason clock compatibility; independent of the maple time patch. Host-tested; target rebuild required.
+
+diff --git a/libutils/SystemClock.cpp b/libutils/SystemClock.cpp
+--- a/libutils/SystemClock.cpp
++++ b/libutils/SystemClock.cpp
+@@ -119,12 +119,8 @@
+     static volatile int prevMethod;
+ #endif
+ 
+-#if 0
+-    /*
+-     * b/7100774
+-     * clock_gettime appears to have clock skews and can sometimes return
+-     * backwards values. Disable its use until we find out what's wrong.
+-     */
++    /* Jason's timerfd elapsed alarms and Java elapsedRealtime must share
++     * CLOCK_BOOTTIME, including time spent suspended. */
+     result = clock_gettime(CLOCK_BOOTTIME, &ts);
+     if (result == 0) {
+         timestamp = seconds_to_nanoseconds(ts.tv_sec) + ts.tv_nsec;
+@@ -132,7 +128,6 @@
+                         METHOD_CLOCK_GETTIME);
+         return timestamp;
+     }
+-#endif
+ 
+     // CLOCK_BOOTTIME doesn't exist, fallback to /dev/alarm
+     static int s_fd = -1;

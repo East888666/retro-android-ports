@@ -1,0 +1,22 @@
+diff --git a/Android.mk b/Android.mk
+--- a/Android.mk
++++ b/Android.mk
+@@ -29,6 +29,18 @@ LOCAL_SRC_FILES := $(call all-java-files-under, src/java) \
+ 	$(call all-Iaidl-files-under, src/java) \
+ 	$(call all-logtags-files-under, src/java)
+ 
++# RETRO-PORT: audited MIUI V5 IMS data types, scoped to the jason product.
++# These files join telephony-common so the donor sees the same boot classes.
++# They do not bind ImsService or implement the remaining phone/bearer ABI.
++ifeq ($(TARGET_DEVICE),jason)
++ifeq ($(JASON_IMS_DONOR),true)
++LOCAL_SRC_FILES += $(addprefix ../../../vendor/xiaomi/jason/radio/donor/telephony/, \
++    com/android/internal/telephony/CallDetails.java \
++    com/android/internal/telephony/CallModify.java \
++    com/android/internal/telephony/ServiceStatus.java)
++endif
++endif
++
+ LOCAL_JAVA_LIBRARIES := voip-common
+ LOCAL_MODULE_TAGS := optional
+ LOCAL_MODULE := telephony-common

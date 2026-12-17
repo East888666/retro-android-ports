@@ -1,0 +1,15 @@
+diff --git a/init/property_service.c b/init/property_service.c
+--- a/init/property_service.c
++++ b/init/property_service.c
+@@ -225,6 +225,11 @@ static int check_perms(const char *name, unsigned int uid, unsigned int gid, char *sc
+     int i;
+     unsigned int app_id;
+ 
++    /* Stock QCOM PeripheralManager runs as system, not root. Do not
++     * grant the complete modern vendor.* namespace to old init. */
++    if (uid == AID_SYSTEM && !strcmp(name, "vendor.peripheral.modem.state"))
++        return check_mac_perms(name, sctx);
++
+     if(!strncmp(name, "ro.", 3))
+         name +=3;
+ 

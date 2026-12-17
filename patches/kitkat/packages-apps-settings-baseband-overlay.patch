@@ -1,0 +1,33 @@
+Allow a product to show its real modem revision without claiming working RIL.
+The default remains false; only Jason's resource overlay enables the field.
+gsm.version.baseband is populated by a validated QMI reply, never a constant.
+
+diff --git a/res/values/config.xml b/res/values/config.xml
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -17,5 +17,9 @@
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+ 
++    <!-- Show modem firmware information even without a telephony stack.
++         Products enabling this must supply the actual modem revision. -->
++    <bool name="config_show_baseband_version" translatable="false">false</bool>
++
+     <!-- If false, MIN is displayed. If true, MSID is displayed. -->
+     <bool name="config_msid_enable" translatable="false">false</bool>
+ 
+diff --git a/src/com/android/settings/DeviceInfoSettings.java b/src/com/android/settings/DeviceInfoSettings.java
+--- a/src/com/android/settings/DeviceInfoSettings.java
++++ b/src/com/android/settings/DeviceInfoSettings.java
+@@ -114,8 +114,10 @@
+         removePreferenceIfPropertyMissing(getPreferenceScreen(), KEY_EQUIPMENT_ID,
+                 PROPERTY_EQUIPMENT_ID);
+ 
+-        // Remove Baseband version if wifi-only device
+-        if (Utils.isWifiOnly(getActivity())) {
++        // Products can expose the actual modem firmware revision without
++        // advertising telephony support. Other Wi-Fi-only devices hide it.
++        if (Utils.isWifiOnly(getActivity())
++                && !getResources().getBoolean(R.bool.config_show_baseband_version)) {
+             getPreferenceScreen().removePreference(findPreference(KEY_BASEBAND_VERSION));
+         }
+ 

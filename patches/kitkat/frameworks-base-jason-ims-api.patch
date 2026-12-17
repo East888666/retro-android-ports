@@ -1,0 +1,41 @@
+diff --git a/Android.mk b/Android.mk
+--- a/Android.mk
++++ b/Android.mk
+@@ -35,6 +35,13 @@
+ 
+ # FRAMEWORKS_BASE_SUBDIRS comes from build/core/pathmap.mk
+ LOCAL_SRC_FILES := $(call find-other-java-files,$(FRAMEWORKS_BASE_SUBDIRS))
++
++# RETRO-PORT: donor single-SIM IMS API shim, selected only for Jason.
++ifeq ($(TARGET_DEVICE),jason)
++ifeq ($(JASON_IMS_DONOR),true)
++LOCAL_SRC_FILES += ../../vendor/xiaomi/jason/radio/donor/telephony/android/telephony/MSimTelephonyManager.java
++endif
++endif
+ 
+ # EventLogTags files.
+ LOCAL_SRC_FILES += \
+diff --git a/telephony/java/android/telephony/PhoneStateListener.java b/telephony/java/android/telephony/PhoneStateListener.java
+--- a/telephony/java/android/telephony/PhoneStateListener.java
++++ b/telephony/java/android/telephony/PhoneStateListener.java
+@@ -45,6 +45,7 @@
+  * appropriate LISTEN_ flags.
+  */
+ public class PhoneStateListener {
++    final int mSubscription;
+ 
+     /**
+      * Stop listening for updates.
+@@ -166,6 +167,12 @@
+     public static final int LISTEN_CELL_INFO = 0x00000400;
+ 
+     public PhoneStateListener() {
++        this(0);
++    }
++
++    /** @hide Constructor retained for the donor multi-SIM telephony ABI. */
++    public PhoneStateListener(int subscription) {
++        mSubscription = subscription;
+     }
+ 
+     /**

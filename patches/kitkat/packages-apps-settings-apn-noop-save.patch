@@ -1,0 +1,51 @@
+diff --git a/src/com/android/settings/ApnEditor.java b/src/com/android/settings/ApnEditor.java
+index 2da2d76..f02be8d 100644
+--- a/src/com/android/settings/ApnEditor.java
++++ b/src/com/android/settings/ApnEditor.java
+@@ -121,7 +121,8 @@ public class ApnEditor extends PreferenceActivity
+             Telephony.Carriers.BEARER, // 18
+             Telephony.Carriers.ROAMING_PROTOCOL, // 19
+             Telephony.Carriers.MVNO_TYPE,   // 20
+-            Telephony.Carriers.MVNO_MATCH_DATA  // 21
++            Telephony.Carriers.MVNO_MATCH_DATA, // 21
++            Telephony.Carriers.CURRENT // 22
+     };
+ 
+     private static final int ID_INDEX = 0;
+@@ -571,11 +572,35 @@ public class ApnEditor extends PreferenceActivity
+         values.put(Telephony.Carriers.MVNO_TYPE, checkNotSet(mMvnoType.getValue()));
+         values.put(Telephony.Carriers.MVNO_MATCH_DATA, checkNotSet(mMvnoMatchData.getText()));
+ 
+-        getContentResolver().update(mUri, values, null, null);
++        if (hasApnValuesChanged(values)) {
++            getContentResolver().update(mUri, values, null, null);
++        } else {
++            Log.d(TAG, "Ignoring unchanged APN update for " + mUri);
++        }
+ 
+         return true;
+     }
+ 
++    private boolean hasApnValuesChanged(ContentValues values) {
++        for (String key : values.keySet()) {
++            int column = mCursor.getColumnIndex(key);
++            if (column < 0) {
++                // Unknown columns must retain the old write behavior.
++                return true;
++            }
++
++            String oldValue = mCursor.getString(column);
++            String newValue = String.valueOf(values.get(key));
++            if (oldValue == null) {
++                oldValue = "";
++            }
++            if (!oldValue.equals(newValue)) {
++                return true;
++            }
++        }
++        return false;
++    }
++
+     private String getErrorMsg() {
+         String errorMsg = null;
+ 

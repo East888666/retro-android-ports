@@ -1,0 +1,21 @@
+diff --git a/src/java/com/android/internal/telephony/dataconnection/DcTracker.java b/src/java/com/android/internal/telephony/dataconnection/DcTracker.java
+--- a/src/java/com/android/internal/telephony/dataconnection/DcTracker.java
++++ b/src/java/com/android/internal/telephony/dataconnection/DcTracker.java
+@@ -279,12 +279,11 @@ public final class DcTracker extends DcTrackerBase {
+             case ConnectivityManager.TYPE_MOBILE_IMS:
+                 apnContext = addApnContext(PhoneConstants.APN_TYPE_IMS, networkConfig);
+-                if (SystemProperties.getBoolean("ro.jason.ims.donor", false)) {
+-                    // The staged donor IMS service does not request the IMS
+-                    // APN through KitKat's PhoneInterfaceManager API. Keep its
+-                    // APN context enabled so the modem IMS profile can be
+-                    // brought up through the existing RIL data-call path.
++                if (SystemProperties.getBoolean("ro.jason.ims.framework_bearer", false)) {
++                    // The Jason RIL currently owns one data bearer. Keep the
++                    // default cmnet call available unless IMS bearer testing
++                    // was explicitly enabled by the product configuration.
+                     apnContext.setEnabled(true);
+-                    log("initApnContexts: Jason donor enabled IMS APN context");
++                    log("initApnContexts: Jason framework IMS APN bearer enabled");
+                 }
+                 break;
+             case ConnectivityManager.TYPE_MOBILE_CBS:

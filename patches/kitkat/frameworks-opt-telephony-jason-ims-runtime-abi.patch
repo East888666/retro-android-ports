@@ -1,0 +1,64 @@
+diff --git a/Android.mk b/Android.mk
+--- a/Android.mk
++++ b/Android.mk
+@@ -29,16 +29,12 @@ LOCAL_SRC_FILES := $(call all-java-files-under, src/java) \
+ 	$(call all-Iaidl-files-under, src/java) \
+ 	$(call all-logtags-files-under, src/java)
+ 
+-# RETRO-PORT: audited MIUI V5 IMS data types, scoped to the jason product.
+-# These files join telephony-common so the donor sees the same boot classes.
+-# They do not bind ImsService or implement the remaining phone/bearer ABI.
+-ifeq ($(TARGET_DEVICE),jason)
+-ifeq ($(JASON_IMS_DONOR),true)
++# RETRO-PORT: Connection now declares these types in its field ABI.
++# Keep them in every build of this patched framework, including donor opt-out.
++# This does not select the donor APKs or bind ImsService.
+ LOCAL_SRC_FILES += $(addprefix ../../../vendor/xiaomi/jason/radio/donor/telephony/, \
+     com/android/internal/telephony/CallDetails.java \
+     com/android/internal/telephony/CallModify.java \
+     com/android/internal/telephony/ServiceStatus.java)
+-endif
+-endif
+ 
+ LOCAL_JAVA_LIBRARIES := voip-common
+ LOCAL_MODULE_TAGS := optional
+diff --git a/src/java/com/android/internal/telephony/Call.java b/src/java/com/android/internal/telephony/Call.java
+--- a/src/java/com/android/internal/telephony/Call.java
++++ b/src/java/com/android/internal/telephony/Call.java
+@@ -50,6 +50,8 @@ public abstract class Call {
+     public State mState = State.IDLE;
+ 
+     public ArrayList<Connection> mConnections = new ArrayList<Connection>();
++    /** Qualcomm IMS call state retained for the MIUI V5 donor ABI. */
++    public boolean isMpty;
+     private String[] mConfUriList;
+ 
+     // Flag to indicate if the current calling/caller information
+diff --git a/src/java/com/android/internal/telephony/Connection.java b/src/java/com/android/internal/telephony/Connection.java
+--- a/src/java/com/android/internal/telephony/Connection.java
++++ b/src/java/com/android/internal/telephony/Connection.java
+@@ -81,5 +81,9 @@ public abstract class Connection {
+ 
+     Object mUserData;
+ 
++    /** MIUI V5 call detail payloads used by the donor IMS implementation. */
++    public CallDetails callDetails;
++    public CallModify callModifyRequest;
++
+     /** IMS call tracker timestamp retained for donor ABI compatibility. */
+     public long mConnectTimeReal;
+ 
+diff --git a/src/java/com/android/internal/telephony/PhoneBase.java b/src/java/com/android/internal/telephony/PhoneBase.java
+--- a/src/java/com/android/internal/telephony/PhoneBase.java
++++ b/src/java/com/android/internal/telephony/PhoneBase.java
+@@ -111,5 +111,9 @@ public abstract class PhoneBase extends Handler implements Phone {
+ 
+     /* Instance Variables */
+     public CommandsInterface mCi;
++    /** Donor IMS call-modification callbacks; initialized for every phone. */
++    protected final RegistrantList mCallModifyRegistrants = new RegistrantList();
++    protected final RegistrantList mModifyCallResponseRegistrants = new RegistrantList();
++    protected final RegistrantList mAvpUpgradeFailureRegistrants = new RegistrantList();
+     boolean mDnsCheckDisabled;
+     public DcTrackerBase mDcTracker;
+     boolean mDoesRilSendMultipleCallRing;

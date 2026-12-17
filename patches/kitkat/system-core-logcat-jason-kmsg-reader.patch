@@ -1,0 +1,56 @@
+Jason-only text reader for the existing liblog kmsg fallback. Other targets keep the logger ABI.
+
+diff --git a/logcat/Android.mk b/logcat/Android.mk
+--- a/logcat/Android.mk
++++ b/logcat/Android.mk
+@@ -9,4 +9,9 @@
+ 
+ LOCAL_MODULE:= logcat
+ 
++ifeq ($(TARGET_DEVICE),jason)
++LOCAL_CFLAGS += -DJASON_LOGCAT_KMSG
++LOCAL_C_INCLUDES += vendor/xiaomi/jason/logcat
++endif
++
+ include $(BUILD_EXECUTABLE)
+diff --git a/logcat/logcat.cpp b/logcat/logcat.cpp
+--- a/logcat/logcat.cpp
++++ b/logcat/logcat.cpp
+@@ -20,6 +20,11 @@
+ #include <sys/stat.h>
+ #include <arpa/inet.h>
+ 
++#ifdef JASON_LOGCAT_KMSG
++#include <poll.h>
++#include "kmsg_parser.h"
++#endif
++
+ #define DEFAULT_LOG_ROTATE_SIZE_KBYTES 16
+ #define DEFAULT_MAX_ROTATED_LOGS 4
+ 
+@@ -207,6 +212,10 @@
+     //fprintf (stderr, "Error processing record\n");
+     return;
+ }
++
++#ifdef JASON_LOGCAT_KMSG
++#include "jason_logcat_kmsg.h"
++#endif
+ 
+ static void chooseFirst(log_device_t* dev, log_device_t** firstdev) {
+     for (*firstdev = NULL; dev != NULL; dev = dev->next) {
+@@ -727,6 +736,14 @@
+         }
+     }
+ 
++#ifdef JASON_LOGCAT_KMSG
++    // Fall back only for an absent logger node, never hide EACCES or I/O errors.
++    struct stat loggerStat;
++    if (stat("/dev/log/main", &loggerStat) < 0 && errno == ENOENT) {
++        return android::readJasonKmsg(devices, clearLog != 0, getLogSize != 0);
++    }
++#endif
++
+     dev = devices;
+     while (dev) {
+         dev->fd = open(dev->device, mode);

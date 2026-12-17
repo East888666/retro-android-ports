@@ -1,0 +1,11 @@
+diff --git a/src/java/com/android/internal/telephony/Connection.java b/src/java/com/android/internal/telephony/Connection.java
+--- a/src/java/com/android/internal/telephony/Connection.java
++++ b/src/java/com/android/internal/telephony/Connection.java
+@@ -84,5 +84,7 @@ public abstract class Connection {
+     public CallDetails callDetails;
+     public CallModify callModifyRequest;
++    /** Qualcomm IMS error text retained for the MIUI V5 donor ABI. */
++    public String errorInfo;
+ 
+     /** IMS call tracker timestamp retained for donor ABI compatibility. */
+     public long mConnectTimeReal;

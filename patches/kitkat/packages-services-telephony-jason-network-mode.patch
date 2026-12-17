@@ -1,0 +1,70 @@
+diff --git a/src/com/android/phone/MobileNetworkSettings.java b/src/com/android/phone/MobileNetworkSettings.java
+--- a/src/com/android/phone/MobileNetworkSettings.java
++++ b/src/com/android/phone/MobileNetworkSettings.java
+@@ -98,6 +98,8 @@
+ 
+     private Preference mClickedPreference;
+     private boolean mShow4GForLTE;
++    private final boolean mJasonNetworkModes =
++            SystemProperties.getBoolean("ro.jason.radio.network_modes", false);
+     private boolean mIsGlobalCdma;
+ 
+     //This is a method implemented for DialogInterface.OnClickListener.
+@@ -242,6 +244,7 @@
+         mLteDataServicePref = prefSet.findPreference(BUTTON_CDMA_LTE_DATA_SERVICE_KEY);
+ 
+         boolean isLteOnCdma = mPhone.getLteOnCdmaMode() == PhoneConstants.LTE_ON_CDMA_TRUE;
++        if (mJasonNetworkModes) mShow4GForLTE = true;
+         mIsGlobalCdma = isLteOnCdma && getResources().getBoolean(R.bool.config_show_cdma);
+         if (getResources().getBoolean(R.bool.world_phone) == true) {
+             prefSet.removePreference(mButtonEnabledNetworks);
+@@ -423,9 +426,18 @@
+                         .obtainMessage(MyHandler.MESSAGE_SET_PREFERRED_NETWORK_TYPE));
+             }
+         } else if (preference == mButtonEnabledNetworks) {
++            int buttonNetworkMode = Integer.valueOf((String) objValue).intValue();
++            if (mJasonNetworkModes) {
++                if (buttonNetworkMode != Phone.NT_MODE_LTE_GSM_WCDMA &&
++                        buttonNetworkMode != Phone.NT_MODE_WCDMA_PREF &&
++                        buttonNetworkMode != Phone.NT_MODE_GSM_ONLY) return false;
++                mButtonEnabledNetworks.setEnabled(false);
++                mPhone.setPreferredNetworkType(buttonNetworkMode, mHandler.obtainMessage(
++                        MyHandler.MESSAGE_SET_JASON_NETWORK_TYPE, buttonNetworkMode, 0));
++                // The acknowledged mode updates the UI; don't persist the pending value.
++                return false;
++            }
+             mButtonEnabledNetworks.setValue((String) objValue);
+-            int buttonNetworkMode;
+-            buttonNetworkMode = Integer.valueOf((String) objValue).intValue();
+             if (DBG) log("buttonNetworkMode: " + buttonNetworkMode);
+             int settingsNetworkMode = android.provider.Settings.Global.getInt(
+                     mPhone.getContext().getContentResolver(),
+@@ -468,6 +480,7 @@
+ 
+         static final int MESSAGE_GET_PREFERRED_NETWORK_TYPE = 0;
+         static final int MESSAGE_SET_PREFERRED_NETWORK_TYPE = 1;
++        static final int MESSAGE_SET_JASON_NETWORK_TYPE = 2;
+ 
+         @Override
+         public void handleMessage(Message msg) {
+@@ -478,6 +491,20 @@
+ 
+                 case MESSAGE_SET_PREFERRED_NETWORK_TYPE:
+                     handleSetPreferredNetworkTypeResponse(msg);
++                    break;
++
++                case MESSAGE_SET_JASON_NETWORK_TYPE:
++                    AsyncResult result = (AsyncResult) msg.obj;
++                    mButtonEnabledNetworks.setEnabled(true);
++                    if (result.exception == null) {
++                        android.provider.Settings.Global.putInt(getContentResolver(),
++                                android.provider.Settings.Global.PREFERRED_NETWORK_MODE, msg.arg1);
++                        UpdateEnabledNetworksValueAndSummary(msg.arg1);
++                    } else {
++                        loge("Modem did not confirm network mode " + msg.arg1);
++                        mPhone.getPreferredNetworkType(obtainMessage(
++                                MESSAGE_GET_PREFERRED_NETWORK_TYPE));
++                    }
+                     break;
+             }
+         }

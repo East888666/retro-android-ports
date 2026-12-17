@@ -1,0 +1,246 @@
+diff --git a/src/com/android/phone/PhoneGlobals.java b/src/com/android/phone/PhoneGlobals.java
+index 62d542f..88874c0 100644
+--- a/src/com/android/phone/PhoneGlobals.java
++++ b/src/com/android/phone/PhoneGlobals.java
+@@ -41,6 +41,7 @@
+ import android.os.IBinder;
+ import android.os.IPowerManager;
+ import android.os.Message;
++import android.os.Parcel;
+ import android.os.PowerManager;
+ import android.os.RemoteException;
+ import android.os.ServiceManager;
+@@ -113,6 +114,7 @@
+     private static final int EVENT_TTY_MODE_GET = 15;
+     private static final int EVENT_TTY_MODE_SET = 16;
+     private static final int EVENT_START_SIP_SERVICE = 17;
++    private static final int EVENT_JASON_IMS_SERVICE_STATE_CHANGED = 18;
+ 
+     // The MMI codes are also used by the InCallScreen.
+     public static final int MMI_INITIATE = 51;
+@@ -265,6 +267,9 @@
+                 // later.
+                 case EVENT_START_SIP_SERVICE:
+                     SipService.start(getApplicationContext());
++                    break;
++                case EVENT_JASON_IMS_SERVICE_STATE_CHANGED:
++                    maybeRequestJasonImsRegistrationEnable();
+                     break;
+ 
+                 // TODO: This event should be handled by the lock screen, just
+@@ -399,6 +404,26 @@
+ 
+             mCM = CallManager.getInstance();
+             mCM.registerPhone(phone);
++
++            boolean jasonImsDonorEnabled = SystemProperties.getBoolean(
++                    "ro.jason.ims.donor", false);
++            Log.i(LOG_TAG, "Jason donor IMS integration enabled="
++                    + jasonImsDonorEnabled);
++            if (jasonImsDonorEnabled) {
++                phone.registerForServiceStateChanged(mHandler,
++                        EVENT_JASON_IMS_SERVICE_STATE_CHANGED, null);
++                ComponentName imsService = new ComponentName(
++                        "org.codeaurora.ims", "org.codeaurora.ims.ImsService");
++                Intent imsIntent = new Intent();
++                imsIntent.setComponent(imsService);
++                try {
++                    boolean bound = bindService(imsIntent, mJasonImsConnection,
++                            Context.BIND_AUTO_CREATE);
++                    Log.i(LOG_TAG, "Jason donor IMS bind requested: " + bound);
++                } catch (RuntimeException e) {
++                    Log.e(LOG_TAG, "Jason donor IMS bind failed", e);
++                }
++            }
+ 
+             // Create the NotificationMgr singleton, which is used to display
+             // status bar icons and control other status bar behavior.
+@@ -1298,4 +1323,188 @@
+         }
+     };
+ 
++    /* AIDL transaction IDs are pinned to the extracted donor imslibrary.jar.
++     * Keep these raw Binder calls local to the Jason-gated integration. */
++    private static final String JASON_IMS_SERVICE_DESCRIPTOR =
++            "org.codeaurora.ims.IImsService";
++    private static final String JASON_IMS_LISTENER_DESCRIPTOR =
++            "org.codeaurora.ims.IImsServiceListener";
++    private static final int JASON_IMS_REGISTER_CALLBACK = 1;
++    private static final int JASON_IMS_SET_REGISTRATION_STATE = 3;
++    private static final int JASON_IMS_GET_REGISTRATION_STATE = 4;
++    private static final int JASON_IMS_STATE_NOT_REGISTERED = 2;
++    private IBinder mJasonImsService;
++    private int mJasonImsRegistrationCallbacks;
++    private boolean mJasonImsRegistrationPending;
++    private boolean mJasonImsRegistrationControlAttempted;
++
++    private final Binder mJasonImsListener = new Binder() {
++        {
++            /* Avoid KitKat Binder.queryLocalInterface() dereferencing a null descriptor. */
++            attachInterface(null, JASON_IMS_LISTENER_DESCRIPTOR);
++        }
++
++        @Override
++        protected boolean onTransact(int code, Parcel data, Parcel reply, int flags)
++                throws RemoteException {
++            if (code == 1) {
++                data.enforceInterface(JASON_IMS_LISTENER_DESCRIPTOR);
++                int state = data.readInt();
++                Log.i(LOG_TAG, "Jason donor IMS registration callback state=" + state);
++                synchronized (PhoneGlobals.this) {
++                    ++mJasonImsRegistrationCallbacks;
++                    mJasonImsRegistrationPending =
++                            state == JASON_IMS_STATE_NOT_REGISTERED;
++                }
++                if (state == JASON_IMS_STATE_NOT_REGISTERED) {
++                    mHandler.sendEmptyMessage(EVENT_JASON_IMS_SERVICE_STATE_CHANGED);
++                }
++            } else if (code == 2) {
++                data.enforceInterface(JASON_IMS_LISTENER_DESCRIPTOR);
++                Log.e(LOG_TAG, "Jason donor IMS registration control failed");
++            } else if (code == 3) {
++                data.enforceInterface(JASON_IMS_LISTENER_DESCRIPTOR);
++                int serviceType = data.readInt();
++                int accessTechnology = data.readInt();
++                Log.i(LOG_TAG, "Jason donor IMS service callback type=" + serviceType
++                        + " accessTechnology=" + accessTechnology);
++            } else {
++                return super.onTransact(code, data, reply, flags);
++            }
++            if (reply != null) {
++                reply.writeNoException();
++            }
++            return true;
++        }
++    };
++
++    private void registerJasonImsListener(IBinder service) {
++        final int callbacksBeforeRegistration;
++        synchronized (this) {
++            callbacksBeforeRegistration = mJasonImsRegistrationCallbacks;
++        }
++        Parcel data = Parcel.obtain();
++        Parcel reply = Parcel.obtain();
++        try {
++            data.writeInterfaceToken(JASON_IMS_SERVICE_DESCRIPTOR);
++            data.writeStrongBinder(mJasonImsListener);
++            Log.i(LOG_TAG, "Jason donor IMS registerCallback transaction start");
++            if (!service.transact(JASON_IMS_REGISTER_CALLBACK, data, reply, 0)) {
++                Log.e(LOG_TAG, "Jason donor IMS registerCallback transaction rejected");
++                return;
++            }
++            reply.readException();
++            int result = reply.readInt();
++            if (result != 0) {
++                Log.e(LOG_TAG, "Jason donor IMS registerCallback failed: " + result);
++                return;
++            }
++            Log.i(LOG_TAG, "Jason donor IMS callback registered");
++        } catch (RemoteException e) {
++            Log.e(LOG_TAG, "Jason donor IMS callback registration failed", e);
++            return;
++        } catch (RuntimeException e) {
++            Log.e(LOG_TAG, "Jason donor IMS callback registration failed", e);
++            return;
++        } finally {
++            reply.recycle();
++            data.recycle();
++        }
++        readJasonImsInitialRegistrationState(service, callbacksBeforeRegistration);
++    }
++
++    private void readJasonImsInitialRegistrationState(IBinder service, int callbacksBefore) {
++        /* The donor can consume the initial IMSA update before our listener is installed.
++         * Its cached state uses the same enum as the listener. Prefer any live callback. */
++        Parcel data = Parcel.obtain();
++        Parcel reply = Parcel.obtain();
++        try {
++            data.writeInterfaceToken(JASON_IMS_SERVICE_DESCRIPTOR);
++            if (!service.transact(JASON_IMS_GET_REGISTRATION_STATE, data, reply, 0)) {
++                Log.w(LOG_TAG, "Jason donor IMS initial registration query rejected");
++                return;
++            }
++            reply.readException();
++            int state = reply.readInt();
++            synchronized (this) {
++                if (service != mJasonImsService || callbacksBefore != mJasonImsRegistrationCallbacks) {
++                    return;
++                }
++                mJasonImsRegistrationPending = state == JASON_IMS_STATE_NOT_REGISTERED;
++            }
++            Log.i(LOG_TAG, "Jason donor IMS initial registration state=" + state);
++            if (state == JASON_IMS_STATE_NOT_REGISTERED) {
++                mHandler.sendEmptyMessage(EVENT_JASON_IMS_SERVICE_STATE_CHANGED);
++            }
++        } catch (RemoteException e) {
++            Log.w(LOG_TAG, "Jason donor IMS initial registration query failed", e);
++        } catch (RuntimeException e) {
++            Log.w(LOG_TAG, "Jason donor IMS initial registration query failed", e);
++        } finally {
++            reply.recycle();
++            data.recycle();
++        }
++    }
++
++    private synchronized void maybeRequestJasonImsRegistrationEnable() {
++        if (!mJasonImsRegistrationPending || mJasonImsRegistrationControlAttempted ||
++                mJasonImsService == null || phone == null) {
++            return;
++        }
++        ServiceState serviceState = phone.getServiceState();
++        if (serviceState == null || serviceState.getState() != ServiceState.STATE_IN_SERVICE ||
++                serviceState.getRilDataRadioTechnology() != ServiceState.RIL_RADIO_TECHNOLOGY_LTE) {
++            Log.i(LOG_TAG, "Jason donor IMS enable deferred until LTE service is registered");
++            return;
++        }
++        /* request26 arrived before LTE registration in the device capture.
++         * Send it once only after the framework confirms LTE in service. */
++        mJasonImsRegistrationControlAttempted = true;
++        mJasonImsRegistrationPending = false;
++        Parcel data = Parcel.obtain();
++        Parcel reply = Parcel.obtain();
++        try {
++            data.writeInterfaceToken(JASON_IMS_SERVICE_DESCRIPTOR);
++            data.writeInt(1);
++            if (!mJasonImsService.transact(JASON_IMS_SET_REGISTRATION_STATE,
++                    data, reply, 0)) {
++                Log.e(LOG_TAG, "Jason donor IMS registration control transaction rejected");
++                return;
++            }
++            reply.readException();
++            Log.i(LOG_TAG, "Jason donor IMS request26 enable submitted after LTE registration");
++        } catch (RemoteException e) {
++            Log.e(LOG_TAG, "Jason donor IMS registration control failed", e);
++        } catch (RuntimeException e) {
++            Log.e(LOG_TAG, "Jason donor IMS registration control failed", e);
++        } finally {
++            reply.recycle();
++            data.recycle();
++        }
++    }
++
++    private final ServiceConnection mJasonImsConnection = new ServiceConnection() {
++        public void onServiceConnected(ComponentName className, final IBinder service) {
++            Log.i(LOG_TAG, "Jason donor IMS service connected: " + className);
++            synchronized (PhoneGlobals.this) {
++                mJasonImsService = service;
++                mJasonImsRegistrationPending = false;
++            }
++            new Thread("JasonImsBinderRegistration") {
++                @Override
++                public void run() {
++                    registerJasonImsListener(service);
++                }
++            }.start();
++        }
++
++        public void onServiceDisconnected(ComponentName className) {
++            Log.w(LOG_TAG, "Jason donor IMS service disconnected: " + className);
++            synchronized (PhoneGlobals.this) {
++                mJasonImsService = null;
++                mJasonImsRegistrationPending = false;
++            }
++        }
++    };
++
+ }

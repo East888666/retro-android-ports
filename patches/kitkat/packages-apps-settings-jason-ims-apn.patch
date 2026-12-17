@@ -1,0 +1,56 @@
+diff --git a/src/com/android/settings/ApnSettings.java b/src/com/android/settings/ApnSettings.java
+index 3fbb5e3..11ca3aa 100644
+--- a/src/com/android/settings/ApnSettings.java
++++ b/src/com/android/settings/ApnSettings.java
+@@ -187,6 +187,15 @@ public class ApnSettings extends PreferenceActivity implements
+                 pref.setOnPreferenceChangeListener(this);
+ 
+                 boolean selectable = ((type == null) || !type.equals("mms"));
++                if (selectable
++                        && android.os.SystemProperties.getBoolean(
++                                "ro.jason.ims.donor", false)
++                        && isImsOnlyApn(type)) {
++                    // An IMS-only row cannot carry the default data type. Do
++                    // not let it replace the preferred default APN on Jason;
++                    // its text area still opens ApnEditor for carrier edits.
++                    selectable = false;
++                }
+                 pref.setSelectable(selectable);
+                 if (selectable) {
+                     if ((mSelectedKey != null) && mSelectedKey.equals(key)) {
+@@ -206,6 +215,21 @@ public class ApnSettings extends PreferenceActivity implements
+         }
+     }
+ 
++    private static boolean isImsOnlyApn(String type) {
++        if (type == null) {
++            return false;
++        }
++
++        boolean hasIms = false;
++        boolean hasDefault = false;
++        for (String apnType : type.split(",")) {
++            String normalized = apnType.trim();
++            hasIms |= "ims".equals(normalized);
++            hasDefault |= "default".equals(normalized) || "*".equals(normalized);
++        }
++        return hasIms && !hasDefault;
++    }
++
+     @Override
+     public boolean onCreateOptionsMenu(Menu menu) {
+         super.onCreateOptionsMenu(menu);
+@@ -250,7 +274,12 @@ public class ApnSettings extends PreferenceActivity implements
+                 + ", newValue - " + newValue + ", newValue type - "
+                 + newValue.getClass());
+         if (newValue instanceof String) {
+-            setSelectedApnKey((String) newValue);
++            String key = (String) newValue;
++            if (!key.equals(mSelectedKey)) {
++                setSelectedApnKey(key);
++            } else {
++                Log.d(TAG, "Ignoring unchanged preferred APN key=" + key);
++            }
+         }
+ 
+         return true;

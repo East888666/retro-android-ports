@@ -1,0 +1,30 @@
+Compare the loader status value on failure; clear stale status and report insmod errors.
+
+diff --git a/wifi/wifi.c b/wifi/wifi.c
+--- a/wifi/wifi.c
++++ b/wifi/wifi.c
+@@ -219,8 +219,13 @@
+         return 0;
+     }
+ 
+-    if (insmod(DRIVER_MODULE_PATH, DRIVER_MODULE_ARG) < 0)
+-        return -1;
++    /* A previous loader failure/timeout must not win the next attempt. */
++    property_set(DRIVER_PROP_NAME, "loading");
++    if (insmod(DRIVER_MODULE_PATH, DRIVER_MODULE_ARG) < 0) {
++        ALOGE("Cannot load Wi-Fi module %s: %s", DRIVER_MODULE_PATH, strerror(errno));
++        property_set(DRIVER_PROP_NAME, "failed");
++        return -1;
++    }
+ 
+     if (strcmp(FIRMWARE_LOADER,"") == 0) {
+         /* usleep(WIFI_DRIVER_LOADER_DELAY); */
+@@ -234,7 +239,7 @@
+         if (property_get(DRIVER_PROP_NAME, driver_status, NULL)) {
+             if (strcmp(driver_status, "ok") == 0)
+                 return 0;
+-            else if (strcmp(DRIVER_PROP_NAME, "failed") == 0) {
++            else if (strcmp(driver_status, "failed") == 0) {
+                 wifi_unload_driver();
+                 return -1;
+             }

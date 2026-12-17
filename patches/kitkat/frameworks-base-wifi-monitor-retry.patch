@@ -1,0 +1,17 @@
+Retain the interface's monitor when the initial supplicant connection fails.
+WifiStateMachine retries the same monitor; deleting it wedges the retry in
+SupplicantStartingState with "startMonitor called with unknown iface=wlan0".
+
+diff --git a/wifi/java/android/net/wifi/WifiMonitor.java b/wifi/java/android/net/wifi/WifiMonitor.java
+--- a/wifi/java/android/net/wifi/WifiMonitor.java
++++ b/wifi/java/android/net/wifi/WifiMonitor.java
+@@ -433,7 +433,8 @@
+                         } catch (InterruptedException ignore) {
+                         }
+                     } else {
+-                        mIfaceMap.remove(iface);
++                        // The state machine retries this same monitor after a
++                        // startup failure; keep its interface registration.
+                         m.mWifiStateMachine.sendMessage(SUP_DISCONNECTION_EVENT);
+                         Log.e(TAG, "startMonitoring(" + iface + ") failed!");
+                         break;

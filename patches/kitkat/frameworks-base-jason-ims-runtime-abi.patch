@@ -1,0 +1,12 @@
+diff --git a/telephony/java/android/telephony/PhoneStateListener.java b/telephony/java/android/telephony/PhoneStateListener.java
+--- a/telephony/java/android/telephony/PhoneStateListener.java
++++ b/telephony/java/android/telephony/PhoneStateListener.java
+@@ -45,6 +45,7 @@ import java.util.List;
+  */
+ public class PhoneStateListener {
+-    final int mSubscription;
++    /** Subscription selector used by the Qualcomm multi-SIM telephony ABI. */
++    public final int mSubscription;
+ 
+     /**
+      * Stop listening for updates.

@@ -1,0 +1,32 @@
+diff --git a/src/java/com/android/internal/telephony/dataconnection/DcTracker.java b/src/java/com/android/internal/telephony/dataconnection/DcTracker.java
+index 9e6140f..2df2235 100644
+--- a/src/java/com/android/internal/telephony/dataconnection/DcTracker.java
++++ b/src/java/com/android/internal/telephony/dataconnection/DcTracker.java
+@@ -88,6 +88,12 @@ public final class DcTracker extends DcTrackerBase {
+         public void onChange(boolean selfChange) {
+             sendMessage(obtainMessage(DctConstants.EVENT_APN_CHANGED));
+         }
++
++        @Override
++        public void onChange(boolean selfChange, Uri uri) {
++            log("Jason APN provider changed uri=" + uri + " selfChange=" + selfChange);
++            onChange(selfChange);
++        }
+     }
+ 
+     //***** Instance Variables
+@@ -270,6 +276,14 @@ public final class DcTracker extends DcTrackerBase {
+                 break;
+             case ConnectivityManager.TYPE_MOBILE_IMS:
+                 apnContext = addApnContext(PhoneConstants.APN_TYPE_IMS, networkConfig);
++                if (SystemProperties.getBoolean("ro.jason.ims.donor", false)) {
++                    // The staged donor IMS service does not request the IMS
++                    // APN through KitKat's PhoneInterfaceManager API. Keep its
++                    // APN context enabled so the modem IMS profile can be
++                    // brought up through the existing RIL data-call path.
++                    apnContext.setEnabled(true);
++                    log("initApnContexts: Jason donor enabled IMS APN context");
++                }
+                 break;
+             case ConnectivityManager.TYPE_MOBILE_CBS:
+                 apnContext = addApnContext(PhoneConstants.APN_TYPE_CBS, networkConfig);
