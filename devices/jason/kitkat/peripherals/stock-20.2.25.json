@@ -1,0 +1,731 @@
+{
+  "device": "jason",
+  "release": "9",
+  "incremental": "20.2.25",
+  "build_prop_sha256": "e6b88784c5c69bc4f5fcb981fe40b4e24fff2ff3e9fe6dc9a8edecc9ac2e9a76",
+  "layout": "private ARM64 lib64, no replacement of KitKat ARM32 libraries",
+  "files": [
+    {
+      "source": "bin/linker64",
+      "destination": "bin/linker64",
+      "sha256": "4730b9704b95cd05518e208eda4598a208d637d3c370f0ac0b37562b6ea5bbdb",
+      "bytes": 1808352,
+      "needed": []
+    },
+    {
+      "source": "bin/toybox",
+      "destination": "bin/toybox",
+      "sha256": "75d19cf6b226d71db82fe9940bdb251c781f61cf2fce3d0762c446beb53bded9",
+      "bytes": 473832,
+      "needed": [
+        "liblog.so",
+        "libselinux.so",
+        "libcutils.so",
+        "libcrypto.so",
+        "libz.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/vndservicemanager",
+      "destination": "bin/vndservicemanager",
+      "sha256": "1ae12aba147f9a853824f61824d3402c4ce501b0183ee992e340196cc279190f",
+      "bytes": 68824,
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libselinux.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/pd-mapper",
+      "destination": "bin/pd-mapper",
+      "sha256": "11669632f191a382410832ade796aecf9a3ced0ea860f0b9ee5a71ba04a9afe5",
+      "bytes": 69072,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libjson.so",
+        "libqmi_cci.so",
+        "libqmi_common_so.so",
+        "libqmi_encdec.so",
+        "libqmi_csi.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/pm-service",
+      "destination": "bin/pm-service",
+      "sha256": "b327e553ec635df96e31cb9d5704881a435fd7e7aee8cc2ad107846162e108cd",
+      "bytes": 70928,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libbinder.so",
+        "libqmi_cci.so",
+        "libqmi_common_so.so",
+        "libqmi_encdec.so",
+        "libqmi_csi.so",
+        "libmdmdetect.so",
+        "libperipheral_client.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/pm-proxy",
+      "destination": "bin/pm-proxy",
+      "sha256": "1a31c68542f104b26598fe82fcb1f0414003d300b4fd5a241f4868615b92ed51",
+      "bytes": 68376,
+      "needed": [
+        "libperipheral_client.so",
+        "libcutils.so",
+        "liblog.so",
+        "libmdmdetect.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/rmt_storage",
+      "destination": "bin/rmt_storage",
+      "sha256": "d4603401b70d43bc12304fd24aad2d1077524fc88668299d5ed443d73c06caa4",
+      "bytes": 69704,
+      "needed": [
+        "libqmi_csi.so",
+        "libqmi_common_so.so",
+        "libcutils.so",
+        "liblog.so",
+        "libmdmdetect.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/tftp_server",
+      "destination": "bin/tftp_server",
+      "sha256": "c28276d14797688b818c99a8c6d1715fba7f771c0d15f736f2a7058163230c6c",
+      "bytes": 136672,
+      "needed": [
+        "libqsocket.so",
+        "libqrtr.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/cnss-daemon",
+      "destination": "bin/cnss-daemon",
+      "sha256": "947d7ccd2343860c50414d7cf8414eef99918338bf817b66635c5f50ef8bd7bf",
+      "bytes": 69832,
+      "needed": [
+        "libcutils.so",
+        "liblog.so",
+        "libqmi_cci.so",
+        "libqmi_common_so.so",
+        "libnl.so",
+        "libcld80211.so",
+        "libperipheral_client.so",
+        "libmdmdetect.so",
+        "libqmiservices.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/qrtr-ns",
+      "destination": "bin/qrtr-ns",
+      "sha256": "2de0c06ea972da1e84bac97fd7dbf8b46655222978fa3f39dfe41854432b57b8",
+      "bytes": 68632,
+      "needed": [
+        "libqrtr.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/qrtr-cfg",
+      "destination": "bin/qrtr-cfg",
+      "sha256": "c80cc2eb307a14b99e605caaf719dcfd452d6f22f2120973ae783965eec99737",
+      "bytes": 68352,
+      "needed": [
+        "libqrtr.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/qrtr-lookup",
+      "destination": "bin/qrtr-lookup",
+      "sha256": "58372f8887f2e406c7de70795dfc1bed311ccc8fed51093c890eef9bbb40448e",
+      "bytes": 68456,
+      "needed": [
+        "libqrtr.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/liblog.so",
+      "destination": "lib64/liblog.so",
+      "sha256": "c7d9a502f76a5682d71e2a86de64d023ff8e5767ee23438f40bd6f84a76b7b39",
+      "bytes": 136848,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libselinux.so",
+      "destination": "lib64/libselinux.so",
+      "sha256": "84a27b8bdac3f0c29c330fdca8f1554c140ed13d8db9167147b9bb0f74884ac6",
+      "bytes": 135760,
+      "needed": [
+        "libcrypto.so",
+        "liblog.so",
+        "libpcre2.so",
+        "libpackagelistparser.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libcutils.so",
+      "destination": "lib64/libcutils.so",
+      "sha256": "45a13dd7c2e00b72d0945e5a40920c40c01aea4d65fa81180dc786dd7436ba16",
+      "bytes": 134952,
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libcrypto.so",
+      "destination": "lib64/libcrypto.so",
+      "sha256": "4d1016238542a845a1aed2a56575200af2938b2cacb8087bb102f130207f6716",
+      "bytes": 1321992,
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libz.so",
+      "destination": "lib64/libz.so",
+      "sha256": "0ed1d582380308891f0f8a4d1da2b930c96e8ff6fe36da739eee8c372a968d97",
+      "bytes": 134072,
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libc.so",
+      "destination": "lib64/libc.so",
+      "sha256": "753889da0abcd59a39226f707db2769bed4a8c122f6b71a8e9c7be2f5de7e2c4",
+      "bytes": 1257528,
+      "needed": [
+        "ld-android.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libm.so",
+      "destination": "lib64/libm.so",
+      "sha256": "ff0747d19e4a5683e9e78802808b416f3dc13827bd6066353da37c1b26e31707",
+      "bytes": 265464,
+      "needed": [
+        "libc.so"
+      ]
+    },
+    {
+      "source": "lib64/libdl.so",
+      "destination": "lib64/libdl.so",
+      "sha256": "ad35d44b5af5212b2fcc3b41ff9f14ba40c13e89555aa8aa2995c1e393cdb00f",
+      "bytes": 67496,
+      "needed": [
+        "ld-android.so"
+      ]
+    },
+    {
+      "source": "lib64/libc++.so",
+      "destination": "lib64/libc++.so",
+      "sha256": "1b894a55d1f7faa884ce184361f82d05888d489e2a3460eee662fbb7180a6a21",
+      "bytes": 926888,
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libutils.so",
+      "destination": "lib64/libutils.so",
+      "sha256": "532178b3594389fab2589215d75ca7cefb707c8be05ce319d2cecc3ee1b07383",
+      "bytes": 134920,
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libjson.so",
+      "destination": "lib64/libjson.so",
+      "sha256": "c22ec50b261c90e3a1a345a5c6798dbe89d6cf8965ca1fcc5e5bf9552995f18d",
+      "bytes": 68536,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libqmi_cci.so",
+      "destination": "lib64/libqmi_cci.so",
+      "sha256": "137f6c1da90503caadfc941c034f9ec1b5cb972809b4b14ed16e6239e0a1e29b",
+      "bytes": 69160,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libqmi_encdec.so",
+        "libqmi_client_qmux.so",
+        "liblog.so",
+        "libmdmdetect.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libqmi_common_so.so",
+      "destination": "lib64/libqmi_common_so.so",
+      "sha256": "343d87cd70ae0d04d47244a4eed4702e9e7f2108b558e0a9825500dc68f1dd1b",
+      "bytes": 68192,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libqmi_encdec.so",
+      "destination": "lib64/libqmi_encdec.so",
+      "sha256": "4b45997c9c390896d6fee73fe0adaac06f01c3cf256222a2e71ecb979194a34d",
+      "bytes": 68192,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libqmi_csi.so",
+      "destination": "lib64/libqmi_csi.so",
+      "sha256": "7e5fcc5b4f7328cde318cc09ba842d5403f74058fd95d925c1b4848947ae5cd2",
+      "bytes": 68920,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "libqmi_encdec.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libbinder.so",
+      "destination": "lib64/libbinder.so",
+      "sha256": "908deee2d787269bf243974ad19224afafd14a280988346e0852e1e016c14d42",
+      "bytes": 663960,
+      "needed": [
+        "libbase.so",
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libutilscallstack.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libmdmdetect.so",
+      "destination": "lib64/libmdmdetect.so",
+      "sha256": "a6afb1b71a2caced11a8e634e2746a27e9074c98b0d48743923104befe7b79ba",
+      "bytes": 68256,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libperipheral_client.so",
+      "destination": "lib64/libperipheral_client.so",
+      "sha256": "0819f41f5d1109235e2ecdf16d884e530a3dcb808c66c0e9f130c53069c1c225",
+      "bytes": 69288,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libbinder.so",
+        "libmdmdetect.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libqsocket.so",
+      "destination": "lib64/libqsocket.so",
+      "sha256": "bccb5280c47e1ea9049e7d5ce6285905b32a466ab74e5c63fa4ba1e7d189159c",
+      "bytes": 68000,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libqrtr.so",
+      "destination": "lib64/libqrtr.so",
+      "sha256": "78e84a9998490530df5ad022e82dfcc090407a03e3ef2378239ab746b87ce7c4",
+      "bytes": 68112,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libnl.so",
+      "destination": "lib64/libnl.so",
+      "sha256": "e506644e48300f0916ca33fdfc31638e85118132436f438cf23b31e44ea009f6",
+      "bytes": 201456,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libcld80211.so",
+      "destination": "lib64/libcld80211.so",
+      "sha256": "6dec48405a50604f1245506e4f906799137c5be16832d36140a995edf90a12b0",
+      "bytes": 68216,
+      "needed": [
+        "libcutils.so",
+        "libnl.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libqmiservices.so",
+      "destination": "lib64/libqmiservices.so",
+      "sha256": "175c25458b60592adffed63f51526f02a9c185c495e327aca8fb5504524f5da0",
+      "bytes": 202728,
+      "needed": [
+        "libidl.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libpcre2.so",
+      "destination": "lib64/libpcre2.so",
+      "sha256": "4bc8cc086b1f7f6ee03127f0c1908be842a98b686541422b59b9b9d3ab64f6a3",
+      "bytes": 199648,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libpackagelistparser.so",
+      "destination": "lib64/libpackagelistparser.so",
+      "sha256": "ff2ac306363109846e21a48fde3bd3ecc90d085b0e85dc62835eff22c4410e06",
+      "bytes": 68712,
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/ld-android.so",
+      "destination": "lib64/ld-android.so",
+      "sha256": "82b10653482063bb3a57a659b7b75f50aa96b1653f78f0f84166507f76b93c16",
+      "bytes": 66976,
+      "needed": []
+    },
+    {
+      "source": "lib64/libvndksupport.so",
+      "destination": "lib64/libvndksupport.so",
+      "sha256": "cf8a987bcff2314b611c931327fb0973a1efb34ef4ae070752229bfff3d1651f",
+      "bytes": 68192,
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libqmi_client_qmux.so",
+      "destination": "lib64/libqmi_client_qmux.so",
+      "sha256": "3bd1cbc442e6c978689b15d1c0a5286725c8b3ce05c92c5cedf5696de2c236af",
+      "bytes": 68368,
+      "needed": [
+        "libcutils.so",
+        "libdiag.so",
+        "libdsutils.so",
+        "libqmiservices.so",
+        "libidl.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libbase.so",
+      "destination": "lib64/libbase.so",
+      "sha256": "b8fa8cacea7bef6df0bdfbe4726f326d54a0f357d9de16f3b31fe051181435e9",
+      "bytes": 134904,
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libutilscallstack.so",
+      "destination": "lib64/libutilscallstack.so",
+      "sha256": "3bebb61f7c8361462ddecb45d2ba62b3a6534fad2196343a807daaa2760094f4",
+      "bytes": 68960,
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libvndksupport.so",
+        "libutils.so",
+        "libbacktrace.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libidl.so",
+      "destination": "lib64/libidl.so",
+      "sha256": "9b13351450dd7c3b0c5e1f2e4def74cc25e6668a0b05c88485ae8f8810100edb",
+      "bytes": 68160,
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libdiag.so",
+      "destination": "lib64/libdiag.so",
+      "sha256": "31a7aba0e0f0fe299b9a286c9ffa0d8ba6a42b0f9a653c21a742c7c4f8dd411c",
+      "bytes": 210112,
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libdsutils.so",
+      "destination": "lib64/libdsutils.so",
+      "sha256": "9f2bdbf944bcfadc3c8453b64414ffbe583c7badc55e61490c398f2b31be1b34",
+      "bytes": 134032,
+      "needed": [
+        "liblog.so",
+        "libdiag.so",
+        "libcutils.so",
+        "libmdmdetect.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libbacktrace.so",
+      "destination": "lib64/libbacktrace.so",
+      "sha256": "1e50aa2b268e5869a161671dae0ffc0d7e6b1bb80021bfcf241d68afd0a40432",
+      "bytes": 134592,
+      "needed": [
+        "libbase.so",
+        "liblog.so",
+        "libunwind.so",
+        "libunwindstack.so",
+        "libdexfile.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libunwind.so",
+      "destination": "lib64/libunwind.so",
+      "sha256": "5f778bfa73708e0d2e92a107d6ec95cf07e0316c8680551c43412a40ed38d08c",
+      "bytes": 135120,
+      "needed": [
+        "liblzma.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libunwindstack.so",
+      "destination": "lib64/libunwindstack.so",
+      "sha256": "2f81bf44104d3a5d571e19203ab332c979a6ec184560955fd10e643a19fecb48",
+      "bytes": 332016,
+      "needed": [
+        "libbase.so",
+        "libdexfile.so",
+        "liblog.so",
+        "liblzma.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libdexfile.so",
+      "destination": "lib64/libdexfile.so",
+      "sha256": "5dd6cc9861009e72f64ee1c1d11ca28a88339f9348f416dd8c2f1df8c0b780bd",
+      "bytes": 316288,
+      "needed": [
+        "liblog.so",
+        "libbase.so",
+        "libz.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/liblzma.so",
+      "destination": "lib64/liblzma.so",
+      "sha256": "b1b82cf4c6fd2b89aba1ba00721f4f7d00f058647c284632d4f84cc08ebc2c8b",
+      "bytes": 200312,
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/bin/irsc_util",
+      "destination": "bin/irsc_util",
+      "sha256": "ccf5fcab1d8247faf7d8b8f192eb45610745f683ba651e3286a358362a50c7f3",
+      "bytes": 68480,
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/etc/sec_config",
+      "destination": "etc/sec_config",
+      "sha256": "bbdfba0ec570136e627fe806b35fa3c7b292a3c1da60f12e14f38036b78942e9",
+      "bytes": 13831,
+      "needed": [],
+      "format": "ipc-security-config"
+    }
+  ]
+}

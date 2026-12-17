@@ -1,0 +1,7 @@
+{
+  global:
+    xmlDocGetRootElement; xmlFirstElementChild; xmlFree; xmlFreeDoc;
+    xmlGetProp; xmlNextElementSibling; xmlNodeListGetString;
+    xmlParseFile; xmlStrlen; xmlStrncmp;
+  local: *;
+};

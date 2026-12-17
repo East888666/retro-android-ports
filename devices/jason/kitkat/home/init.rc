@@ -1,0 +1,22 @@
+# Navigation only. Original Goodix driver emits real KEY_HOME input events.
+# Disabled/oneshot avoids an uncontrolled crash/reinitialization loop.
+on post-fs-data
+    mkdir /data/vendor 0711 root root
+    # Original HAL's sensor OTP cache; no fingerprint templates are created.
+    mkdir /data/vendor/goodix 0700 system system
+
+on property:sys.boot_completed=1
+    start jason-home
+
+on property:persist.jason.home=1
+    start jason-home
+
+on property:persist.jason.home=0
+    stop jason-home
+
+service jason-home /system/bin/sh /system/etc/jason/home-launch.sh
+    class late_start
+    user system
+    group system drmrpc input
+    disabled
+    oneshot

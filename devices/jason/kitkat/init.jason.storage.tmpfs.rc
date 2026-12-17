@@ -1,0 +1,10 @@
+# Explicit disposable development mode; data/settings vanish after reboot.
+on post-fs
+    mount tmpfs tmpfs /data nosuid nodev mode=0771,uid=1000,gid=1000
+
+service jason-data-ready /system/bin/sh /system/etc/jason/data-ready.sh tmpfs
+    class core
+    user root
+    group root
+    disabled
+    oneshot

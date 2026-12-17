@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The DMS probe queries the actual ONLINE modem; this does not
+         enable SIM, voice or mobile data in the no-telephony product. -->
+    <bool name="config_show_baseband_version">true</bool>
+</resources>

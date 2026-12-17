@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Physical Goodix Home passes navigation and screen-state testing.
+         Use the hardware keys; the on-screen navigation bar is disabled. -->
+    <bool name="config_showNavigationBar">false</bool>
+    <!-- WifiStateMachine creates AP mode on wlan0; expose SoftAP to Tethering. -->
+    <string-array translatable="false" name="config_tether_wifi_regexs">
+        <item>wlan\d+</item>
+    </string-array>
+</resources>

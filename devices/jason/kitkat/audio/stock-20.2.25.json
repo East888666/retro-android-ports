@@ -1,0 +1,321 @@
+{
+  "device": "jason",
+  "release": "9",
+  "incremental": "20.2.25",
+  "build_prop_sha256": "e6b88784c5c69bc4f5fcb981fe40b4e24fff2ff3e9fe6dc9a8edecc9ac2e9a76",
+  "host_libraries": [
+    "ld-android.so",
+    "libc.so",
+    "libcutils.so",
+    "libdl.so",
+    "libdl_android.so",
+    "liblog.so",
+    "libm.so",
+    "libz.so"
+  ],
+  "files": [
+    {
+      "source": "vendor/lib/libacdbloader.so",
+      "destination": "vendor/lib/libacdbloader.so",
+      "sha256": "58cdd98ec8ce3aa14222f54b7ccc4fff26703edfae6ee851344b50170af590bc",
+      "bytes": 108516,
+      "format": "elf32-arm",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libaudcal.so",
+        "libtinyalsa.so",
+        "libacdbrtac.so",
+        "libadiertac.so",
+        "libacdb-fts.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib/libutils.so",
+      "destination": "system/lib/libutils.so",
+      "sha256": "8617432613ab279aa9da1505b8efdb5f905b3c6bc3198c9d46788d479a30548a",
+      "bytes": 100996,
+      "format": "elf32-arm",
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib/libaudcal.so",
+      "destination": "vendor/lib/libaudcal.so",
+      "sha256": "5a541fe1548b74f7d7d2d80bdbed41f51701a0e5f3a9c0f30384b4554c51c94f",
+      "bytes": 148952,
+      "format": "elf32-arm",
+      "needed": [
+        "libutils.so",
+        "liblog.so",
+        "libdiag.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib/libtinyalsa.so",
+      "destination": "system/lib/libtinyalsa.so",
+      "sha256": "ae0b90fa72ecfc5cd2ec59903976eebb0dd4c7a0388e7e473ba5bfa5a7feb6a9",
+      "bytes": 32908,
+      "format": "elf32-arm",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib/libacdbrtac.so",
+      "destination": "vendor/lib/libacdbrtac.so",
+      "sha256": "6079796f9d9390bba4b81bfe83fc35f895d892fa631fdb275c6ed80452beb703",
+      "bytes": 32460,
+      "format": "elf32-arm",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libaudcal.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib/libadiertac.so",
+      "destination": "vendor/lib/libadiertac.so",
+      "sha256": "af9ebc4c2ce9be91edb12c2a59a60d3b2f2e5d7ee6f553101250565a7b192b56",
+      "bytes": 32364,
+      "format": "elf32-arm",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libaudcal.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib/libacdb-fts.so",
+      "destination": "vendor/lib/libacdb-fts.so",
+      "sha256": "12ccd557fc5e26a4edf5897dbac51748d1068c2eebbeeb03b1cb5763907a09d1",
+      "bytes": 19996,
+      "format": "elf32-arm",
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libaudcal.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib/libc++.so",
+      "destination": "system/lib/libc++.so",
+      "sha256": "a774a114c102b9cd09fff97e821c57aff7eaa01e7543f52cded9975771344a4a",
+      "bytes": 681372,
+      "format": "elf32-arm",
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib/libvndksupport.so",
+      "destination": "system/lib/libvndksupport.so",
+      "sha256": "3ab37967b5f0a30bb212e52c51ac70c794847448512b2686195b84bce70d1a46",
+      "bytes": 15884,
+      "format": "elf32-arm",
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib/libdiag.so",
+      "destination": "vendor/lib/libdiag.so",
+      "sha256": "26f5fadee33718a0e6de00c26eb9ded1a035ea62e344f7b30f52e69007600b80",
+      "bytes": 137696,
+      "format": "elf32-arm",
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/etc/acdbdata/Forte/Forte_Bluetooth_cal.acdb",
+      "destination": "vendor/etc/acdbdata/Forte/Forte_Bluetooth_cal.acdb",
+      "sha256": "290b2751a0d4b5e6a01462e4d3f6e79eb6c8190a31c5371d71e80f467de9be2b",
+      "bytes": 72798,
+      "format": "acdb-data",
+      "needed": []
+    },
+    {
+      "source": "vendor/etc/acdbdata/Forte/Forte_General_cal.acdb",
+      "destination": "vendor/etc/acdbdata/Forte/Forte_General_cal.acdb",
+      "sha256": "eca25c6f6f2ccb9499818f41cbac1b2cfe70fe266b8b4c4f59f442c0e655441e",
+      "bytes": 19354,
+      "format": "acdb-data",
+      "needed": []
+    },
+    {
+      "source": "vendor/etc/acdbdata/Forte/Forte_Global_cal.acdb",
+      "destination": "vendor/etc/acdbdata/Forte/Forte_Global_cal.acdb",
+      "sha256": "c6a2cd340f57bb8b5184bf9355666d0a8113ae991ff84de28ebbf7523097763b",
+      "bytes": 16848,
+      "format": "acdb-data",
+      "needed": []
+    },
+    {
+      "source": "vendor/etc/acdbdata/Forte/Forte_Handset_cal.acdb",
+      "destination": "vendor/etc/acdbdata/Forte/Forte_Handset_cal.acdb",
+      "sha256": "cb7564e5b99d1f88bba94c63a3758c46146c6a7157ffcd376ab77a0e74c95c1b",
+      "bytes": 399622,
+      "format": "acdb-data",
+      "needed": []
+    },
+    {
+      "source": "vendor/etc/acdbdata/Forte/Forte_Hdmi_cal.acdb",
+      "destination": "vendor/etc/acdbdata/Forte/Forte_Hdmi_cal.acdb",
+      "sha256": "9b90a33f494fc70289fa73b64d883317ef3ee90e891ccd9953fe7f1e58f0fd7c",
+      "bytes": 4302,
+      "format": "acdb-data",
+      "needed": []
+    },
+    {
+      "source": "vendor/etc/acdbdata/Forte/Forte_Headset_cal.acdb",
+      "destination": "vendor/etc/acdbdata/Forte/Forte_Headset_cal.acdb",
+      "sha256": "cfbd609ae84c4334d209d60fdeecaba6e597133b5d2c16e6357dc24eef9f712f",
+      "bytes": 197276,
+      "format": "acdb-data",
+      "needed": []
+    },
+    {
+      "source": "vendor/etc/acdbdata/Forte/Forte_Speaker_cal.acdb",
+      "destination": "vendor/etc/acdbdata/Forte/Forte_Speaker_cal.acdb",
+      "sha256": "ba2a340f2aaea60131c31183e598b10c72321c2be7112180648f30f878fdf14b",
+      "bytes": 450216,
+      "format": "acdb-data",
+      "needed": []
+    },
+    {
+      "source": "vendor/etc/acdbdata/adsp_avs_config.acdb",
+      "destination": "vendor/etc/acdbdata/adsp_avs_config.acdb",
+      "sha256": "b52ba76e6f68ea77899bff687a533e3a634d6fde2c563396c00387cfbc3a7bcb",
+      "bytes": 700,
+      "format": "acdb-data",
+      "needed": []
+    },
+    {
+      "source": "vendor/etc/mixer_paths.xml",
+      "destination": "vendor/etc/mixer_paths.xml",
+      "sha256": "7330a546bb0790625f79e19e3d020492ebf42433e64ce2d77b37204dea2aced1",
+      "bytes": 98228,
+      "format": "reference-xml",
+      "needed": []
+    },
+    {
+      "source": "vendor/etc/audio_platform_info.xml",
+      "destination": "vendor/etc/audio_platform_info.xml",
+      "sha256": "b78164c71f3a6c6d94502d6b29bd49a33c50fb9d314cc804cfb269fff7027ee0",
+      "bytes": 16797,
+      "format": "reference-xml",
+      "needed": []
+    },
+    {
+      "source": "vendor/bin/adsprpcd",
+      "destination": "bin/adsprpcd",
+      "sha256": "015c2379ef4a97e782aec5930eab7fe935d8720b3ec8abfc28da44e7e98490c8",
+      "bytes": 68344,
+      "format": "elf64-aarch64",
+      "needed": [
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libadsp_default_listener.so",
+      "destination": "lib64/libadsp_default_listener.so",
+      "sha256": "44215dd9e00ce7da9ffc7b625ac26a85abd6e0803bd51eac2145bc717cabbe71",
+      "bytes": 68184,
+      "format": "elf64-aarch64",
+      "needed": [
+        "liblog.so",
+        "libadsprpc.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libadsprpc.so",
+      "destination": "lib64/libadsprpc.so",
+      "sha256": "a16a8847988cb0cf25e7febd9bae2b1ebf2131feda7b2b54280035e9ca28f62f",
+      "bytes": 201920,
+      "format": "elf64-aarch64",
+      "needed": [
+        "liblog.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib/rfsa/adsp/libdirac-capiv2.so",
+      "destination": "vendor/lib/rfsa/adsp/libdirac-capiv2.so",
+      "sha256": "3789b0c90b9d59225dc8dcc8e9129628e07d493081c8c45c53491ea40caab470",
+      "bytes": 307188,
+      "format": "elf32-hexagon",
+      "needed": [
+        "libgcc.so"
+      ]
+    },
+    {
+      "source": "vendor/lib/rfsa/adsp/dirac_resource.dar",
+      "destination": "vendor/lib/rfsa/adsp/dirac_resource.dar",
+      "sha256": "937c3a928165d2b9138cc84ab8599fb7ab51ff914c015269c8cf30bfbc819d90",
+      "bytes": 196432,
+      "format": "dsp-data",
+      "needed": []
+    }
+  ],
+  "dsp_partition_libraries": [
+    "libgcc.so"
+  ]
+}

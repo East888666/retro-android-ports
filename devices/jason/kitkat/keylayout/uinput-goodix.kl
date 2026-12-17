@@ -1,0 +1,5 @@
+# Jason Goodix input device; retain the target reference's navigation map.
+# Generic.kl maps Linux KEY_HOME (102) to MOVE_HOME, not Android HOME.
+key 96 DPAD_CENTER VIRTUAL
+key 102 HOME VIRTUAL
+key 106 DPAD_RIGHT VIRTUAL

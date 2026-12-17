@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Retain the KitKat MediaProfiles defaults and add the front JPEG levels. -->
+<MediaSettings>
+    <CamcorderProfiles cameraId="0">
+        <EncoderProfile quality="qcif" fileFormat="3gp" duration="30">
+            <Video codec="h263" bitRate="192000" width="176" height="144" frameRate="20" />
+            <Audio codec="amrnb" bitRate="12200" sampleRate="8000" channels="1" />
+        </EncoderProfile>
+        <EncoderProfile quality="cif" fileFormat="3gp" duration="60">
+            <Video codec="h263" bitRate="360000" width="352" height="288" frameRate="20" />
+            <Audio codec="amrnb" bitRate="12200" sampleRate="8000" channels="1" />
+        </EncoderProfile>
+        <EncoderProfile quality="timelapseqcif" fileFormat="3gp" duration="60">
+            <Video codec="h263" bitRate="1000000" width="176" height="144" frameRate="20" />
+            <Audio codec="amrnb" bitRate="12200" sampleRate="8000" channels="1" />
+        </EncoderProfile>
+        <EncoderProfile quality="timelapse480p" fileFormat="3gp" duration="60">
+            <Video codec="h263" bitRate="20000000" width="720" height="480" frameRate="20" />
+            <Audio codec="amrnb" bitRate="12200" sampleRate="8000" channels="1" />
+        </EncoderProfile>
+        <ImageEncoding quality="70" />
+        <ImageEncoding quality="80" />
+        <ImageEncoding quality="90" />
+    </CamcorderProfiles>
+    <CamcorderProfiles cameraId="1">
+        <ImageEncoding quality="70" />
+        <ImageEncoding quality="80" />
+        <ImageEncoding quality="90" />
+    </CamcorderProfiles>
+
+    <EncoderOutputFileFormat name="3gp" />
+    <EncoderOutputFileFormat name="mp4" />
+    <VideoEncoderCap name="h263" enabled="true" minBitRate="192000" maxBitRate="420000"
+        minFrameWidth="176" maxFrameWidth="352" minFrameHeight="144" maxFrameHeight="288"
+        minFrameRate="1" maxFrameRate="20" />
+    <VideoEncoderCap name="m4v" enabled="true" minBitRate="192000" maxBitRate="420000"
+        minFrameWidth="176" maxFrameWidth="352" minFrameHeight="144" maxFrameHeight="288"
+        minFrameRate="1" maxFrameRate="20" />
+    <AudioEncoderCap name="amrnb" enabled="true" minBitRate="5525" maxBitRate="12200"
+        minSampleRate="8000" maxSampleRate="8000" minChannels="1" maxChannels="1" />
+    <VideoDecoderCap name="wmv" enabled="true" />
+    <AudioDecoderCap name="wma" enabled="true" />
+    <VideoEditorCap maxInputFrameWidth="352" maxInputFrameHeight="288"
+        maxOutputFrameWidth="352" maxOutputFrameHeight="288" maxPrefetchYUVFrames="6" />
+    <ExportVideoProfile name="h263" profile="1" level="1" />
+    <ExportVideoProfile name="m4v" profile="1" level="16" />
+    <ExportVideoProfile name="h264" profile="1" level="16" />
+</MediaSettings>

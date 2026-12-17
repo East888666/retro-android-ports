@@ -1,0 +1,103 @@
+# Private Pie ARM64 services; KitKat syntax, no HIDL/QRTR imports.
+# Experimental: review the device build guide before enabling Wi-Fi or
+# setting sys.jason.periph.enable=1. Only the log bridge starts directly;
+# an actual WLAN loading request also activates the gated modem path.
+on property:sys.jason.periph.enable=1
+    # Stock TFTP drops to 2903 with supplementary wakelock GID 3010.
+    # Only the two explicit lock files; do not enable autosuspend here.
+    chown root 3010 /sys/power/wake_lock
+    chmod 0660 /sys/power/wake_lock
+    chown root 3010 /sys/power/wake_unlock
+    chmod 0660 /sys/power/wake_unlock
+    start jason-periph
+
+on property:sys.jason.periph.enable=0
+    stop jason-radio-ver
+    stop jason-periph
+    stop jason-cnss
+    stop jason-pmproxy
+    setprop sys.jason.periph.state stopped
+
+# Also runs after supervisor failure. Withdraw voters, but retain storage
+# providers/managers and mounts so modem shutdown can finish its writes.
+on property:init.svc.jason-periph=stopped
+    stop jason-radio-ver
+    stop jason-cnss
+    stop jason-pmproxy
+
+# A revision query never starts/votes for modem. The existing opt-in/WLAN
+# supervisor must have verified providers and requested clients first.
+on property:sys.jason.periph.state=voted
+    start jason-radio-ver
+
+service jason-radio-ver /system/bin/sh /system/etc/jason/radio-version.sh
+    class late_start
+    user root
+    group root
+    disabled
+    oneshot
+
+service jason-logbridge /system/bin/jason-logd-bridge
+    class core
+    user root
+    group root
+    socket logdw dgram 0222 root log
+
+service jason-periph /system/bin/sh /system/etc/jason/peripheral-supervisor.sh
+    class late_start
+    user root
+    group root
+    disabled
+    oneshot
+
+service jason-vndmgr /system/bin/jason-vndservicemanager
+    class core
+    user system
+    group system
+    disabled
+    oneshot
+
+service jason-pdmapper /system/bin/sh /system/etc/jason/peripheral-launch.sh pd-mapper
+    class core
+    user root
+    group root
+    disabled
+    oneshot
+
+service jason-rmt /system/bin/sh /system/etc/jason/peripheral-launch.sh rmt_storage
+    class core
+    user root
+    group root
+    disabled
+    oneshot
+
+service jason-tftp /system/bin/sh /system/etc/jason/peripheral-launch.sh tftp_server
+    class core
+    user root
+    group root
+    disabled
+    oneshot
+
+service jason-pmmgr /system/bin/jason-pm-launch
+    class core
+    # Drop to stock system:system and retain only the stock file's
+    # NET_BIND_SERVICE capability; regular extraction loses that xattr.
+    user root
+    group root
+    disabled
+    oneshot
+
+service jason-pmproxy /system/bin/sh /system/etc/jason/peripheral-launch.sh pm-proxy
+    class core
+    user system
+    group system
+    disabled
+    oneshot
+
+service jason-cnss /system/bin/jason-cnss-launch
+    class late_start
+    # The wrapper drops to stock UID/groups and retains only NET_ADMIN.
+    user root
+    group root
+    disabled
+    oneshot

@@ -1,0 +1,50 @@
+# Experimental single-subscription registration/SIM/GSM SMS bridge.
+# Basic call control and single-bearer PDP are experimental; IMS/call audio remain open.
+on boot
+    setprop sys.jason.periph.enable 1
+
+on property:sys.jason.periph.state=voted
+    start jason-ril
+
+on property:init.svc.jason-periph=stopped
+    stop jason-ril
+
+on property:sys.jason.periph.enable=0
+    stop jason-ril
+
+on init
+    mkdir /dev/socket/qmux_radio 0770 radio radio
+
+service jason-ril /system/bin/jason-qmi-ril
+    class late_start
+    user root
+    group root radio inet
+    socket rild stream 0660 radio radio
+    socket qmux_radio/rild_ims stream 0660 radio radio
+    socket rild-debug stream 0600 root root
+    socket ims_datad stream 0660 system radio
+    disabled
+    oneshot
+
+# Experimental QMUX endpoint bridged to Jason's MSM IPC Router services.
+service jason-qmuxd /system/bin/jason-qmuxd
+    class main
+    user root
+    group root radio
+    socket qmux_radio/qmux_connect_socket stream 0660 radio radio
+    disabled
+
+# Optional cancro IMS QMI daemon; it uses the experimental Jason IPC Router adapter.
+# Keep the donor SMD-backed qmuxd excluded on sdm660.
+service jason-ims-qmid /system/bin/imsqmidaemon
+    class main
+    user system
+    group system radio inet net_raw log diag
+    socket ims_qmid stream 0660 system radio
+    disabled
+
+on property:ro.jason.ims.qmid=true
+    start jason-qmuxd
+
+on property:sys.jason.ims.qmuxd.ready=1
+    start jason-ims-qmid

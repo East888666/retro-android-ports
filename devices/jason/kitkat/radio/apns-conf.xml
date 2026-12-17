@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<apns version="8">
+    <!-- Matches the phone's existing WDS IMS profile 2 (APN=ims, IPv4v6).
+         This lets KitKat resolve the ims APN context; it does not provide
+         SETUP_DATA_CALL or replace the donor IMS DCM/DSI control plane. -->
+    <!-- The test SIM resolves to numeric 46007 even while the modem camps on
+         serving PLMN 46000. -->
+    <apn carrier="CMCC IMS" mcc="460" mnc="07" apn="ims"
+         type="ims" protocol="IPV4V6" roaming_protocol="IPV4V6" />
+    <apn carrier="CMCC IMS" mcc="460" mnc="00" apn="ims"
+         type="ims" protocol="IPV4V6" roaming_protocol="IPV4V6" />
+
+    <!-- Ordinary CMCC packet data.  These rows only let TelephonyProvider
+         resolve the default/supl APN; the QMI RIL still needs a real
+         SETUP_DATA_CALL/WDS bearer path before data can come up. -->
+    <apn carrier="中国移动 (China Mobile) GPRS" mcc="460" mnc="00"
+         apn="cmnet" type="default,supl" />
+    <apn carrier="中国移动 (China Mobile) GPRS" mcc="460" mnc="07"
+         apn="cmnet" type="default,supl" />
+</apns>

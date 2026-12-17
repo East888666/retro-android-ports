@@ -1,0 +1,6 @@
+# AOSP development-product properties; not MIUI donor build.prop contents.
+ro.sf.lcd_density=480
+# ro.radio.noril is selected by radio/product.mk, default true.
+ro.setupwizard.mode=DISABLED
+# Keep the validated Dalvik runtime; do not switch this port to KitKat ART.
+persist.sys.dalvik.vm.lib=libdvm.so

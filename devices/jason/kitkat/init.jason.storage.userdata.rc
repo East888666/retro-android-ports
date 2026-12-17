@@ -1,0 +1,13 @@
+# Measured on Jason 2026-12-05: p70, ext4, no existing Android data dirs.
+# No fsck, formatting, resize, decrypt or encryption-footer conversion.
+on post-fs
+    mount ext4 /dev/block/platform/soc/by-name/userdata /data nosuid nodev noatime wait
+    chown system system /data
+    chmod 0771 /data
+
+service jason-data-ready /system/bin/sh /system/etc/jason/data-ready.sh userdata
+    class core
+    user root
+    group root
+    disabled
+    oneshot

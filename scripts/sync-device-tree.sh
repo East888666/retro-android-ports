@@ -11,8 +11,9 @@ case "${1:-}" in
     cooper) VENDOR=samsung; DEVICE=cooper ;;
     maple) VENDOR=sony; DEVICE=maple ;;
     poplar) VENDOR=sony; DEVICE=poplar ;;
+    jason) VENDOR=xiaomi; DEVICE=jason ;;
     *)
-        echo "usage: $0 <codename> [version]   (known: cooper, maple, poplar)"
+        echo "usage: $0 <codename> [version]   (known: cooper, maple, poplar, jason)"
         exit 1
         ;;
 esac
@@ -20,7 +21,7 @@ VERSION="${2:-}"
 if [ -z "$VERSION" ]; then
     case "$DEVICE" in
         cooper) VERSION=donut ;;
-        maple|poplar) VERSION=kitkat ;;
+        maple|poplar|jason) VERSION=kitkat ;;
     esac
 fi
 
@@ -35,5 +36,11 @@ mkdir -p "$DST"
 # build docs: vendor/<vendor>/<device>/kernel, TARGET_PREBUILT_KERNEL). A plain --delete
 # silently removes it and the next `make bootimage` dies with "No rule to make target
 # 'vendor/sony/maple/kernel'" — hit 2026-10-19, kitkat tree.
-rsync -a --delete --exclude kernel "$SRC/" "$DST/"
+# The old Jason camera dump is a reference inventory. The HAL1 payload is
+# staged independently in vendor/xiaomi/jason-camera from the pinned donor.
+if [ "$DEVICE" = jason ]; then
+    rsync -a --delete --exclude kernel --exclude /camera/proprietary/ "$SRC/" "$DST/"
+else
+    rsync -a --delete --exclude kernel "$SRC/" "$DST/"
+fi
 echo "synced $SRC -> $DST"

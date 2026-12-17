@@ -1,0 +1,65 @@
+# Stage 1 only: KitKat init + ueventd + adb on the target kernel.
+# Selected only with JASON_BOOT_FRAMEWORK=false before lunch.
+# No cancro imports, recovery installer, mount_all, or framework services.
+import /init.environ.rc
+import /init.${ro.hardware}.rc
+# Optional disabled presenter definition; absent unless explicitly installed.
+import /init.jason.graphics.rc
+
+on early-init
+    setcon u:r:init:s0
+    start ueventd
+
+on init
+    export PATH /sbin:/system/sbin:/system/bin:/system/xbin
+    export ANDROID_ROOT /system
+    export ANDROID_DATA /data
+    # Diagnostic placeholder only; no physical/emulated storage service runs.
+    export EXTERNAL_STORAGE /data/media
+    export MEDIA_STORAGE /data/media
+    symlink /system/etc /etc
+    symlink /system/vendor /vendor
+    mkdir /system 0755 root root
+    mkdir /data 0771 system system
+    mkdir /cache 0770 system cache
+    mkdir /config 0755 root root
+    mkdir /mnt 0755 root root
+    # Empty mountpoints; the bounded framework probe mounts controllers only
+    # in its private namespace. Stage-1 init does not move tasks or start Java.
+    mkdir /dev/cpuctl 0755 root root
+    mkdir /acct 0755 root root
+    loglevel 7
+
+on post-fs
+    # Ephemeral shell workspace. Real (possibly encrypted) userdata stays
+    # unmounted. No fsck, formatting, decrypt, or persist/cache writes.
+    mount tmpfs tmpfs /data nosuid nodev mode=0771,uid=1000,gid=1000
+    mkdir /data/local 0751 root root
+    mkdir /data/local/tmp 0771 shell shell
+    mkdir /data/misc 01771 system misc
+    mkdir /data/misc/adb 02750 system shell
+    # Framework preparation stays on the ephemeral tmpfs, never real userdata.
+    mkdir /data/dalvik-cache 0771 system system
+    mkdir /data/resource-cache 0771 system system
+    mkdir /data/system 0775 system system
+    mkdir /data/app 0771 system system
+    mkdir /data/app-private 0771 system system
+    mkdir /data/app-lib 0771 system system
+    mkdir /data/data 0771 system system
+    mkdir /data/anr 0775 system system
+    mkdir /data/media 0775 system system
+
+on boot
+    setprop sys.usb.config adb
+    start adbd
+    # No class_start main/late_start: MIUI integration is a later gate.
+
+service ueventd /sbin/ueventd
+    class core
+    critical
+    seclabel u:r:ueventd:s0
+
+service adbd /sbin/adbd
+    class core
+    disabled
+    seclabel u:r:adbd:s0

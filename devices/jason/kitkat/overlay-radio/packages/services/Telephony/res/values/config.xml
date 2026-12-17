@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Prefer the 4G label and keep the stock 3G and 2G choices. -->
+    <bool name="config_enabled_lte">true</bool>
+</resources>

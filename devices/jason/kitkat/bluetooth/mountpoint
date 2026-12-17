@@ -1,0 +1,2 @@
+Jason Bluetooth firmware partition mount point. Init mounts the phone's
+read-only by-name bluetooth partition here; do not replace it with donor files.

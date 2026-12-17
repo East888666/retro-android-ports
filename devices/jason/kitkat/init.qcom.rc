@@ -1,0 +1,24 @@
+# ro.hardware=qcom is retained from the supplied jason boot cmdline.
+import /init.qcom.usb.rc
+
+on early-init
+    # Development-only; a compatible KitKat sepolicy must still load before
+    # this rc runs. Kernel cmdline permissive is not proof of live state.
+    setenforce 0
+
+on fs
+    # Candidate from the target DT, NOT sagit's UFS sda/sde numbers.
+    # Verify KitKat ueventd actually creates this by-name path on hardware.
+    # Isolate the mount from later USB setup so failure still leaves kmsg.
+    mount ext4 /dev/block/platform/soc/c0c4000.sdhci/by-name/system /system ro wait
+
+on fs
+    # AOSP 4.4 devices.c:add_platform_device ignores nested platform nodes
+    # beneath soc, so it can generate this shorter path instead of Pie's.
+    # A second mount on an already mounted /system just fails; no fsck or rw.
+    mount ext4 /dev/block/platform/soc/by-name/system /system ro wait
+
+on post-fs
+    mount pstore pstore /sys/fs/pstore
+
+# No stock Pie init imports: those require a newer init/HIDL/ART runtime.

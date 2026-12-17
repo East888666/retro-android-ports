@@ -1,0 +1,7 @@
+# WCN3990 Cherokee legacy KitKat Bluedroid port.
+# Keep factory rampatch/NVM on the phone's own dedicated partition.
+on post-fs-data
+    # bootdevice is created later by the opt-in modem supervisor, after this
+    # early framework action. Use the measured stable partition node directly
+    # so firmware is mounted before system_server enables Bluedroid.
+    mount vfat /dev/block/mmcblk0p34 /vendor/bt_firmware ro wait

@@ -1,0 +1,5 @@
+# Documentation/vold-compatible system entry; stage 1 mounts it explicitly
+# in init.qcom.rc. Do not add userdata forceencrypt=footer from Pie here.
+# The path is offline DT evidence; actual KitKat by-name creation is TODO.
+# device                                                   mount   type  mount_flags         fs_mgr_flags
+/dev/block/platform/soc/c0c4000.sdhci/by-name/system          /system ext4  ro,barrier=1,discard wait

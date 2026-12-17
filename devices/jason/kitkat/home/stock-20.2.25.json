@@ -1,0 +1,156 @@
+{
+  "device": "jason",
+  "incremental": "20.2.25",
+  "build_prop_sha256": "e6b88784c5c69bc4f5fcb981fe40b4e24fff2ff3e9fe6dc9a8edecc9ac2e9a76",
+  "files": [
+    {
+      "source": "vendor/lib64/libQSEEComAPI.so",
+      "destination": "lib64/libQSEEComAPI.so",
+      "sha256": "68f5da89cbf71b94f3e3ceb110a38500d95b9fbbe546970835bdb90c6f174c58",
+      "bytes": 68216,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libgf_ca.so",
+      "destination": "lib64/libgf_ca.so",
+      "sha256": "cada2fd322f86b8ac10370a7d58275db758ccc104c1bcd6a6e2abaeb60bcb3bf",
+      "bytes": 68248,
+      "needed": [
+        "libQSEEComAPI.so",
+        "liblog.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libgf_hal.so",
+      "destination": "lib64/libgf_hal.so",
+      "sha256": "b85188ce487e04e879f98b76a30c77ba06ffa4f46134926fb69d5f6f312d8476",
+      "bytes": 272840,
+      "needed": [
+        "libcutils.so",
+        "libgf_ca.so",
+        "libqti-perfd-client.so",
+        "libpowermanager.so",
+        "liblog.so",
+        "libbinder.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libhidlbase.so",
+      "destination": "lib64/libhidlbase.so",
+      "sha256": "29fafef02ea5117de44c678ea4b807f2a50d3cf89fdf4618ad7d4ab427c85f1a",
+      "bytes": 69272,
+      "needed": [
+        "libbase.so",
+        "libcutils.so",
+        "liblog.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libhidltransport.so",
+      "destination": "lib64/libhidltransport.so",
+      "sha256": "dd5f45c9c592d7ca259760445758cac105869de666aee7a4cebdeedd6c7dec3e",
+      "bytes": 402376,
+      "needed": [
+        "libbase.so",
+        "liblog.so",
+        "libutils.so",
+        "libhidlbase.so",
+        "libhwbinder.so",
+        "libcutils.so",
+        "libvndksupport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libhwbinder.so",
+      "destination": "lib64/libhwbinder.so",
+      "sha256": "bbd45cd482d28e8209ff42a50df3db107c207c3c19bca65b22c5dfed34b23d62",
+      "bytes": 183240,
+      "needed": [
+        "libbase.so",
+        "liblog.so",
+        "libcutils.so",
+        "libutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "lib64/libpowermanager.so",
+      "destination": "lib64/libpowermanager.so",
+      "sha256": "6fceffa1869861cd24257de69a0d25ae0e87461d1b684e8698fa45d7d27deaaf",
+      "bytes": 68776,
+      "needed": [
+        "libutils.so",
+        "libbinder.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/libqti-perfd-client.so",
+      "destination": "lib64/libqti-perfd-client.so",
+      "sha256": "27845f16102ced5070690d4abeacc332a8e687f27e9418de475f6f891f53d825",
+      "bytes": 68600,
+      "needed": [
+        "libcutils.so",
+        "libutils.so",
+        "liblog.so",
+        "vendor.qti.hardware.perf@1.0.so",
+        "libhidlbase.so",
+        "libhidltransport.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "source": "vendor/lib64/vendor.qti.hardware.perf@1.0.so",
+      "destination": "lib64/vendor.qti.hardware.perf@1.0.so",
+      "sha256": "ce52f46036644b739fa32a73fea1540e1d7064697fde6f22bfa4be32f88e561b",
+      "bytes": 135496,
+      "needed": [
+        "libhidlbase.so",
+        "libhidltransport.so",
+        "libhwbinder.so",
+        "liblog.so",
+        "libutils.so",
+        "libcutils.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    }
+  ]
+}

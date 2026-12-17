@@ -1,0 +1,30 @@
+# Minimal KitKat-compatible rules, not a copy of Pie vendor/ueventd.rc.
+# System/input may read events during bounded framework tests; root adb remains.
+/dev/input/*          0660 root input
+/dev/graphics/fb0     0660 root graphics
+# Match supplied jason vendor rules: ordinary app UIDs need ION imports/GPU.
+# fb0 stays graphics-only; diagnostic tests use private node clones instead.
+/dev/kgsl-3d0         0666 system system
+/dev/ion              0664 system system
+/dev/binder           0666 root root
+# Separate vendor context and the one modem loader used by pm-service.
+# These mirror stock ownership; opening subsys_modem is still gated.
+/dev/vndbinder        0660 system system
+/dev/subsys_modem     0640 system system
+/dev/ashmem           0666 root root
+# Measured missing prerequisites, matching the supplied stock vendor rules.
+# These do not start an audio/fingerprint/TEE service or load a trusted app.
+/dev/msm_audio_cal    0660 system audio
+/dev/msm_rtac         0660 system audio
+/dev/qseecom          0660 system drmrpc
+# Stock fingerprint init chowns the root-only node to system:system.
+/dev/goodix_fp        0600 system system
+# The stock camera service runs outside root. These are prerequisites,
+# not camera HAL implementation or proof that any sensor is initialized.
+/dev/video*          0660 system camera
+/dev/media*          0660 system camera
+/dev/v4l-subdev*      0660 system camera
+/dev/msm_camera/*    0660 system camera
+# WCN3990 KitKat vendor HAL power and H4 transport nodes.
+/dev/btpower          0660 bluetooth net_bt
+/dev/ttyHS0           0660 bluetooth net_bt

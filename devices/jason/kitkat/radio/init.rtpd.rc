@@ -1,0 +1,11 @@
+# Optional MIUI V5 RTP/DPL client. The RIL's shared ims_datad endpoint signals
+# readiness only after its listener thread starts; imsdatadaemon stays excluded.
+service jason-ims-rtpd /system/bin/ims_rtp_daemon
+    class main
+    user system
+    group system radio net_raw diag log
+    socket ims_rtpd stream 0660 system radio
+    disabled
+
+on property:sys.jason.ims.datad.ready=1
+    start jason-ims-rtpd

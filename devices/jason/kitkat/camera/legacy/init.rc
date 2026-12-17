@@ -1,0 +1,9 @@
+on property:sys.boot_completed=1
+    start jason-camera-ui
+
+service jason-camera-ui /system/bin/sh /system/etc/jason/camera-launcher.sh
+    class late_start
+    user root
+    group root
+    disabled
+    oneshot

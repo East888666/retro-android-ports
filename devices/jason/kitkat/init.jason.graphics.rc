@@ -1,0 +1,8 @@
+# Experimental ARM64 presenter, installed only with JASON_INCLUDE_FBPRESENTD.
+# No automatic start: validate jason MDSS UAPI and choose one backend first.
+service fbpresentd /system/bin/fbpresentd
+    class core
+    user root
+    group root graphics
+    disabled
+    seclabel u:r:init:s0

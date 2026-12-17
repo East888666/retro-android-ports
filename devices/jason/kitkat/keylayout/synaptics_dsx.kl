@@ -1,0 +1,6 @@
+# Jason Synaptics touch keys; scan codes verified with getevent -lp.
+# KitKat has no WAKEUP key label: use its POWER/WAKE convention for 143.
+key 139 MENU VIRTUAL
+key 102 HOME VIRTUAL
+key 158 BACK VIRTUAL
+key 143 POWER WAKE

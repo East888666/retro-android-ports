@@ -1,0 +1,87 @@
+d apq
+d apq/gnss
+l apq/gnss/hlos /mnt/vendor/persist/hlos_rfs/shared
+l apq/gnss/ramdumps /data/vendor/tombstones/rfs/modem
+d apq/gnss/readonly
+l apq/gnss/readonly/firmware /vendor/firmware_mnt
+d apq/gnss/readonly/vendor
+l apq/gnss/readonly/vendor/firmware /vendor/firmware
+l apq/gnss/readwrite /mnt/vendor/persist/rfs/apq/gnss
+l apq/gnss/shared /mnt/vendor/persist/rfs/shared
+d mdm
+d mdm/adsp
+l mdm/adsp/hlos /mnt/vendor/persist/hlos_rfs/shared
+l mdm/adsp/ramdumps /data/vendor/tombstones/rfs/lpass
+d mdm/adsp/readonly
+l mdm/adsp/readonly/firmware /vendor/firmware_mnt
+d mdm/adsp/readonly/vendor
+l mdm/adsp/readonly/vendor/firmware /vendor/firmware
+l mdm/adsp/readwrite /mnt/vendor/persist/rfs/mdm/adsp
+l mdm/adsp/shared /mnt/vendor/persist/rfs/shared
+d mdm/cdsp
+l mdm/cdsp/hlos /mnt/vendor/persist/hlos_rfs/shared
+l mdm/cdsp/ramdumps /data/vendor/tombstones/rfs/cdsp
+d mdm/cdsp/readonly
+l mdm/cdsp/readonly/firmware /vendor/firmware_mnt
+l mdm/cdsp/readwrite /mnt/vendor/persist/rfs/mdm/cdsp
+l mdm/cdsp/shared /mnt/vendor/persist/rfs/shared
+d mdm/mpss
+l mdm/mpss/hlos /mnt/vendor/persist/hlos_rfs/shared
+l mdm/mpss/ramdumps /data/vendor/tombstones/rfs/modem
+d mdm/mpss/readonly
+l mdm/mpss/readonly/firmware /vendor/firmware_mnt
+d mdm/mpss/readonly/vendor
+l mdm/mpss/readonly/vendor/firmware /vendor/firmware
+l mdm/mpss/readwrite /mnt/vendor/persist/rfs/mdm/mpss
+l mdm/mpss/shared /mnt/vendor/persist/rfs/shared
+d mdm/slpi
+l mdm/slpi/hlos /mnt/vendor/persist/hlos_rfs/shared
+l mdm/slpi/ramdumps /data/vendor/tombstones/rfs/slpi
+d mdm/slpi/readonly
+l mdm/slpi/readonly/firmware /vendor/firmware_mnt
+l mdm/slpi/readwrite /mnt/vendor/persist/rfs/mdm/slpi
+l mdm/slpi/shared /mnt/vendor/persist/rfs/shared
+d mdm/tn
+l mdm/tn/hlos /mnt/vendor/persist/hlos_rfs/shared
+l mdm/tn/ramdumps /data/vendor/tombstones/rfs/tn
+d mdm/tn/readonly
+l mdm/tn/readonly/firmware /vendor/firmware_mnt
+l mdm/tn/readwrite /mnt/vendor/persist/rfs/mdm/tn
+l mdm/tn/shared /mnt/vendor/persist/rfs/shared
+d msm
+d msm/adsp
+l msm/adsp/hlos /mnt/vendor/persist/hlos_rfs/shared
+l msm/adsp/ramdumps /data/vendor/tombstones/rfs/lpass
+d msm/adsp/readonly
+l msm/adsp/readonly/firmware /vendor/firmware_mnt
+d msm/adsp/readonly/vendor
+l msm/adsp/readonly/vendor/firmware /vendor/firmware
+l msm/adsp/readwrite /mnt/vendor/persist/rfs/msm/adsp
+l msm/adsp/shared /mnt/vendor/persist/rfs/shared
+d msm/cdsp
+l msm/cdsp/hlos /mnt/vendor/persist/hlos_rfs/shared
+l msm/cdsp/ramdumps /data/vendor/tombstones/rfs/cdsp
+d msm/cdsp/readonly
+l msm/cdsp/readonly/firmware /vendor/firmware_mnt
+d msm/cdsp/readonly/vendor
+l msm/cdsp/readonly/vendor/firmware /vendor/firmware
+l msm/cdsp/readwrite /mnt/vendor/persist/rfs/msm/cdsp
+l msm/cdsp/shared /mnt/vendor/persist/rfs/shared
+d msm/mpss
+l msm/mpss/hlos /mnt/vendor/persist/hlos_rfs/shared
+l msm/mpss/ramdumps /data/vendor/tombstones/rfs/modem
+d msm/mpss/readonly
+l msm/mpss/readonly/firmware /vendor/firmware_mnt
+d msm/mpss/readonly/vendor
+l msm/mpss/readonly/vendor/firmware /vendor/firmware
+l msm/mpss/readwrite /mnt/vendor/persist/rfs/msm/mpss
+l msm/mpss/shared /mnt/vendor/persist/rfs/shared
+d msm/slpi
+l msm/slpi/hlos /mnt/vendor/persist/hlos_rfs/shared
+l msm/slpi/ramdumps /data/vendor/tombstones/rfs/slpi
+d msm/slpi/readonly
+l msm/slpi/readonly/firmware /vendor/firmware_mnt
+d msm/slpi/readonly/vendor
+l msm/slpi/readonly/vendor/firmware /vendor/firmware
+l msm/slpi/readwrite /mnt/vendor/persist/rfs/msm/slpi
+l msm/slpi/shared /mnt/vendor/persist/rfs/shared

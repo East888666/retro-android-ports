@@ -1,0 +1,152 @@
+{
+  "device": "jason",
+  "purpose": "IMS data-control protocol and matching kernel ioctl references",
+  "verified": "2026-12-06",
+  "sources": [
+    {
+      "file": "wds.h",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/qmi/data/wireless_data_service_v01.h",
+      "sha256": "8890cab445eb88390391e945febe622820189f9a9bde1fe880b5f5994213fa32"
+    },
+    {
+      "file": "wds.c",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/qmi/data/wireless_data_service_v01.c",
+      "sha256": "5b0a963fc69bedd5ee9e2ed02fc712a50d5ff1faca19f7b5a2a8796b0959117b"
+    },
+    {
+      "file": "wds-libqmi.json",
+      "url": "https://raw.githubusercontent.com/linux-mobile-broadband/libqmi/main/data/qmi-service-wds.json",
+      "sha256": "1075980946b039f42fc9292e056370013bdd16218b08a871c459d826976bab59"
+    },
+    {
+      "file": "wda.h",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/qmi/data/wireless_data_administrative_service_v01.h",
+      "sha256": "a4a73684d0e0efae1fa334fb88ef88108f85acc9e12f24d0ab89508b8246d2a7"
+    },
+    {
+      "file": "wda.c",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/qmi/data/wireless_data_administrative_service_v01.c",
+      "sha256": "524ece77562f3c9db3ab01e603cfcab5c8f3aefcf1097952f3f7339eb83afcfc"
+    },
+    {
+      "file": "dpm-data.h",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/qmi/data/data_port_mapper_v01.h",
+      "sha256": "2c3c927c246571150caf76e0237777981d489c0c65b99a25c857ad4a8f504dba"
+    },
+    {
+      "file": "dpm-data.c",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/qmi/data/data_port_mapper_v01.c",
+      "sha256": "ee65ae9ee41753e48a022691a59fcbb5fc96fb78b53e3147525d0bf2a7aa3ddc"
+    },
+    {
+      "file": "data_common_v01.h",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/qmi/data/data_common_v01.h",
+      "sha256": "c7c78dcd3375521e0bde673e4ec527f3d5160f9210cc2ac469dbc0ffae4ea666"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/drivers/platform/msm/ipa/ipa_v3/rmnet_ipa.c",
+      "sha256": "072f9d942cc8e08f5fcd04b496e3ef630ed982162d3ab185c7cbd1951a221f61",
+      "file": "jason-p-rmnet_ipa.c"
+    },
+    {
+      "file": "jason-p-msm_rmnet.h",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/include/uapi/linux/msm_rmnet.h",
+      "sha256": "89389cda48d1332bf718964770d2410102ebb43e0ca0f14ce576c62c335523af"
+    },
+    {
+      "file": "kernel-ipc-socket.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/net/ipc_router/ipc_router_socket.c",
+      "sha256": "f87d1b71091fff21533714c3ddbb3eae85ce66308ade9df32c162f72ff57d679"
+    },
+    {
+      "file": "imsdcm.h",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/ims-ship/qmi/ip_multimedia_subsystem_dcm_v01.h",
+      "sha256": "0eabe03889b60dfeaeba0f2f590ea80a0a1170e73098d31808b85160e09748a7"
+    },
+    {
+      "file": "imsdcm.c",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/ims-ship/qmi/ip_multimedia_subsystem_dcm_v01.c",
+      "sha256": "49aff68dadd0f218ed097a3454c4fdbfe2e5104dcad7c8d66ebbae2057a246a6"
+    },
+    {
+      "file": "qmi_csi_xport_ipc_router.c",
+      "url": "https://raw.githubusercontent.com/David112x/android-firmware-qti-sdm660/master/LINUX/android/vendor/qcom/proprietary/commonsys-intf/qmi-framework/qcsi/src/qmi_csi_xport_ipc_router.c",
+      "sha256": "00494da1a65579d489b2088e3308a783996bf93cfcce13468ff975e7947c1fe4"
+    },
+    {
+      "file": "net_rmnet_data_rmnet_data_config.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/net/rmnet_data/rmnet_data_config.c",
+      "sha256": "c1119fa919551f1250192c3eb85b54e63c104d39c82df41c65e7ef56a32b66e3"
+    },
+    {
+      "file": "net_rmnet_data_rmnet_data_vnd.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/net/rmnet_data/rmnet_data_vnd.c",
+      "sha256": "4609f25390f87b2ad87e663ce9df895ba55878c006f7d557d88913b29025ce91"
+    },
+    {
+      "file": "net_rmnet_data_rmnet_data_handlers.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/net/rmnet_data/rmnet_data_handlers.c",
+      "sha256": "a6f36ee84470d352ba5a50aeda7f4892162e99a0b4b26621315e5830d9d4938f"
+    },
+    {
+      "file": "include_uapi_linux_rmnet_data.h",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/include/uapi/linux/rmnet_data.h",
+      "sha256": "2938bbb7cf5e1de977198505dbc536ce2de0632fb8086cee56c41f302cb57efc"
+    },
+    {
+      "file": "net_rmnet_data_rmnet_data_private.h",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/net/rmnet_data/rmnet_data_private.h",
+      "sha256": "2bade8ee5a57e7e1abca9a7bb899cb89fa4a5a69b1db92b6c876040a18718bea"
+    },
+    {
+      "file": "drivers_platform_msm_ipa_ipa_v3_ipa_debugfs.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/drivers/platform/msm/ipa/ipa_v3/ipa_debugfs.c",
+      "sha256": "902d053ffa17e34247430a87a07192b01ec0018d4ade8cc4b6818d237b54b2a4"
+    },
+    {
+      "file": "drivers_platform_msm_ipa_ipa_v3_ipa_client.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/drivers/platform/msm/ipa/ipa_v3/ipa_client.c",
+      "sha256": "d0fa3aaeff267fdbb4e0d14189a9082e2c122bad232f9859fd108d50e897fa14"
+    },
+    {
+      "file": "drivers_platform_msm_ipa_ipa_v3_ipa_utils.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/drivers/platform/msm/ipa/ipa_v3/ipa_utils.c",
+      "sha256": "260ccd39f887d6c751484bccdb2885b8bcfbe8d4e5a9df09e370d243c8864f31"
+    },
+    {
+      "file": "drivers_platform_msm_ipa_ipa_v2_rmnet_ipa.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/drivers/platform/msm/ipa/ipa_v2/rmnet_ipa.c",
+      "sha256": "b39d957a25559fa9b07c2cb98f7fc65ca2b8f644755ed76bb73e30f987c155d0"
+    },
+    {
+      "file": "drivers_platform_msm_ipa_ipa_v2_ipa_debugfs.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/drivers/platform/msm/ipa/ipa_v2/ipa_debugfs.c",
+      "sha256": "442f63c02311a6a578b9ca7511a419ec7abd9cabe11a49bbbe62fdb65098761b"
+    },
+    {
+      "file": "drivers_platform_msm_ipa_ipa_v2_ipa_utils.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/drivers/platform/msm/ipa/ipa_v2/ipa_utils.c",
+      "sha256": "d0dd2b8ef9ab724c69abed38c87d1f83abbac3856b10c3827856b5093f4571eb"
+    },
+    {
+      "file": "drivers_platform_msm_ipa_ipa_v2_ipa_dp.c",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/drivers/platform/msm/ipa/ipa_v2/ipa_dp.c",
+      "sha256": "1dadd01345e13b9fe55b88d25a5b1e76f72a882eb1bcb24c55664661f1da6a2a"
+    },
+    {
+      "file": "include_linux_ipa.h",
+      "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/jason-p-oss/include/linux/ipa.h",
+      "sha256": "8f7744c375f5902cc66f2d33dc7344f476899c1ecc00aa9f87e8a8ba8021da90"
+    },
+    {
+      "file": "sdm660-ims-ship-ip_multimedia_subsystem_application_v01.h",
+      "source": "Qualcomm SDM660 IMSA IDL extracted from firmware reference set",
+      "sha256": "40c8d9022ab1dc0d6fa5f790a3cea803031795acdfe6dc95006c779d57ef8585"
+    },
+    {
+      "file": "sdm660-ims-ship-ip_multimedia_subsystem_application_v01.c",
+      "source": "Qualcomm SDM660 IMSA IDL extracted from firmware reference set",
+      "sha256": "72d08c72bce3ddc170a40602982166673fed42008c435aeaa5ff68f317a69ee9"
+    }
+  ]
+}

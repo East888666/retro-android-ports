@@ -1,0 +1,69 @@
+# Station-mode integration only. Do not import Pie HIDL/CNSS init services.
+on init
+    mkdir /firmware 0755 root root
+    mkdir /lib 0755 root root
+    # Stock kernel firmware_class searches /lib/firmware after its custom
+    # GPU path. Keep GPU files visible; never mount over firmware_mnt/image.
+    symlink /firmware/image /lib/firmware
+
+on post-fs
+    # Measured Jason eMMC by-name path, not the missing longer Pie alias.
+    # Read-only modem firmware; no persist/userdata mount or fsck.
+    mount vfat /dev/block/platform/soc/by-name/modem /firmware ro nosuid nodev noexec
+
+on early-boot
+    # Restore the target's vendor init sequence after firmware is mounted.
+    # The live ADSP loader DT selects adsp_c8, not the generic adsp name.
+    # This is only subsystem bringup; physical audio and WLAN remain gates.
+    write /sys/kernel/boot_adsp/boot 1
+    write /sys/kernel/boot_cdsp/boot 1
+
+on post-fs-data
+    mkdir /data/system/wpa_supplicant 0770 wifi wifi
+    mkdir /data/misc/wifi/sockets 0770 wifi wifi
+    mkdir /data/misc/wifi/interfaces 0770 wifi wifi
+    # KitKat SoftapController creates this control directory and execs hostapd.
+    mkdir /data/misc/wifi/hostapd 0770 wifi wifi
+    mkdir /data/misc/dhcp 0770 dhcp dhcp
+
+on property:init.svc.wpa_supplicant=stopped
+    stop dhcpcd_wlan0
+    stop iprenew_wlan0
+
+# Loading wlan is an actual Wi-Fi request. Bring up its provider-gated
+# modem/CNSS dependency; an installed module alone cannot create wlan0.
+on property:wlan.driver.status=loading
+    setprop sys.jason.periph.enable 1
+
+service jason-wifi-ready /system/bin/sh /system/etc/wifi/jason-ready.sh
+    class main
+    user root
+    group root
+    disabled
+    oneshot
+
+service wpa_supplicant /system/bin/wpa_supplicant -iwlan0 -Dnl80211 -c/data/misc/wifi/wpa_supplicant.conf -e/data/misc/wifi/entropy.bin -O "DIR=/data/misc/wifi/interfaces GROUP=wifi" -g/data/system/wpa_supplicant/wlan0 -Gwifi
+    class main
+    # KitKat acquires the network capabilities before dropping privileges.
+    # Keep the stock root-start convention; do not use Pie capabilities syntax.
+    # full_base already installs the qcwcn-generated config. Override its
+    # per-interface socket via -O. Framework commands include IFNAME=wlan0
+    # and must reach the global -g socket; the per-interface parser rejects
+    # that prefix as UNKNOWN COMMAND. Keep the two endpoints separate.
+    # The per-interface initializer chmods its directory to 0750: keep it
+    # separate from /data/misc/wifi/sockets, where UID1000 binds clients.
+    # Do not add a competing PRODUCT_COPY_FILES config rule.
+    group wifi inet net_admin keystore
+    disabled
+    oneshot
+
+# libnetutils appends config/hostname/interface arguments through ctl.start.
+service dhcpcd_wlan0 /system/bin/dhcpcd -ABKL
+    class main
+    disabled
+    oneshot
+
+service iprenew_wlan0 /system/bin/dhcpcd -n
+    class main
+    disabled
+    oneshot

@@ -1,0 +1,47 @@
+# Configfs gadget with kernel MTP and FunctionFS ADB. KitKat's framework
+# USB state bridge polls the UDC; usbudc.sh waits for adbd's ep1/ep2 nodes.
+on fs
+    mount configfs none /config
+
+on fs
+    mkdir /config/usb_gadget/g1 0755 root root
+
+on fs
+    write /config/usb_gadget/g1/idVendor 0x18d1
+    write /config/usb_gadget/g1/idProduct 0x4ee7
+    write /config/usb_gadget/g1/bcdUSB 0x0200
+
+on fs
+    mkdir /config/usb_gadget/g1/strings/0x409 0755 root root
+    write /config/usb_gadget/g1/strings/0x409/manufacturer Xiaomi
+    write /config/usb_gadget/g1/strings/0x409/product jason-kitkat-bringup
+
+# Never borrow a sibling device's serial; missing ro.serialno only fails
+# this action. usbudc.sh provides a development fallback if still empty.
+on fs
+    write /config/usb_gadget/g1/strings/0x409/serialnumber ${ro.serialno}
+
+on fs
+    mkdir /config/usb_gadget/g1/configs/b.1 0755 root root
+    mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0755 root root
+    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration mtp,adb
+
+on fs
+    mkdir /config/usb_gadget/g1/functions/ffs.adb 0755 root root
+    mkdir /config/usb_gadget/g1/functions/mtp.gs0 0755 root root
+
+on fs
+    mkdir /dev/usb-ffs 0770 shell shell
+    mkdir /dev/usb-ffs/adb 0770 shell shell
+    mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
+
+on boot
+    # Invoke through the system shell so PRODUCT_COPY_FILES' 0644 mode is OK.
+    start usbudc
+
+service usbudc /system/bin/sh /sbin/usbudc.sh
+    class core
+    user root
+    group root shell
+    disabled
+    seclabel u:r:init:s0
